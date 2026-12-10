@@ -1,0 +1,2949 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treinamento Interativo BYD - Entrega de Materiais</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .tab-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .step-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .step-done {
+      border-color: #10b981 !important;
+      background-color: rgba(16, 185, 129, 0.04);
+    }
+    .dark .step-done {
+      background-color: rgba(16, 185, 129, 0.08);
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+    }
+    .pulse-cta {
+      animation: pulseSoft 2.2s infinite ease-in-out;
+    }
+    /* Espaço para a barra inferior do app no celular não cobrir o fim da página */
+    body {
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    }
+  </style>
+  <script>
+    // Se o CDN do Tailwind falhar (rede sem acesso, navegador interno de
+    // aplicativo), a página continua abrindo — só perde parte do estilo.
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              byd: {
+                dark: '#070D17',
+                card: '#0F172A',
+                cyan: '#06B6D4',
+                blue: '#0284C7'
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-byd-dark dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- CABEÇALHO FIXO -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-700 text-white font-black flex items-center justify-center text-sm shadow shrink-0">
+          BYD
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">Treinamento Interativo BYD - Entrega de Materiais</h1>
+            <span id="headerShiftBadge" class="hidden inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-extrabold">
+              Turno
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Controle Logístico · Entrega de Materiais</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://ericmiranda2016-pixel.github.io/entrega-materiais-by/" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 active:scale-95 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1">
+          <span>Abrir App</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button id="themeToggle" type="button" aria-label="Alternar tema claro ou escuro"
+                class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition text-sm">
+          🌓
+        </button>
+      </div>
+    </div>
+
+    <!-- BARRA DE PROGRESSO -->
+    <div id="progressBarWrap" class="hidden bg-slate-100/90 dark:bg-slate-950/90 border-t border-slate-200/80 dark:border-slate-800 px-4 py-2">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex items-center justify-between text-xs font-bold mb-1">
+          <span id="globalProgressLabel" class="text-slate-600 dark:text-slate-300">Progresso da sua prática</span>
+          <span id="globalProgressPct" class="text-emerald-600 dark:text-emerald-400 font-extrabold">0% concluído</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="globalProgressBar" class="h-full bg-gradient-to-r from-cyan-500 via-blue-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVEGAÇÃO POR ABAS (EXCLUSIVA POR PERFIL APÓS INICIAR TRILHA) -->
+    <nav id="navTabsWrap" aria-label="Etapas do Treinamento" class="hidden border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
+      <div class="max-w-3xl mx-auto px-3 py-2 flex flex-wrap sm:flex-nowrap gap-1.5 sm:gap-2 overflow-x-auto tab-scroll" id="profileTabs">
+        <button type="button" data-tab="instalar"
+                class="tab-btn whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition">
+          <span>📲</span><span id="tabLabelInstalar">0. Instalar App &amp; Acesso</span>
+        </button>
+        <button type="button" data-tab="operador"
+                class="tab-btn whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition">
+          <span>📦</span><span id="tabLabelOperador">1. Operação</span>
+        </button>
+        <button type="button" data-tab="estoque"
+                class="tab-btn whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition">
+          <span>📥</span><span id="tabLabelEstoque">2. Estoquista</span>
+        </button>
+        <button type="button" data-tab="motorista"
+                class="tab-btn whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition">
+          <span>🚛</span><span id="tabLabelMotorista">1. Motorista</span>
+        </button>
+        <button type="button" data-tab="lider"
+                class="tab-btn whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition">
+          <span>🧭</span><span id="tabLabelLider">1. Liderança do Turno</span>
+        </button>
+        <button type="button" data-tab="admin"
+                class="tab-btn whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition">
+          <span>👑</span><span id="tabLabelAdmin">1. Admin Geral</span>
+        </button>
+        <button type="button" data-tab="concluir"
+                class="tab-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition">
+          <span>🏆</span><span id="tabLabelConcluir">Certificado</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-5">
+
+    <!-- CARD DE CADASTRO INICIAL OBRIGATÓRIO -->
+    <section id="idCard" class="bg-white dark:bg-slate-900 border-2 border-cyan-500/40 dark:border-cyan-500/30 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Passo Inicial Obrigatório</span>
+          <h2 class="text-base sm:text-lg font-extrabold">Treinamento Interativo BYD - Entrega de Materiais</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="idStatusPill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+            Preencha seus dados
+          </span>
+          <button id="changeTrackBtn" type="button" class="hidden px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-700 text-[11px] font-bold hover:bg-slate-100 dark:hover:bg-slate-800">
+            Trocar Função
+          </button>
+        </div>
+      </div>
+
+      <div id="registrationFormBody" class="space-y-4">
+        <!-- Nome Completo + Matrícula -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="collabName" class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1">
+              1. Nome Completo *
+            </label>
+            <input id="collabName" type="text" placeholder="Digite seu nome e sobrenome..."
+                   class="w-full px-3.5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm sm:text-base font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+          </div>
+          <div>
+            <label for="collabMatricula" class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1">
+              2. Matrícula *
+            </label>
+            <input id="collabMatricula" type="text" inputmode="numeric" placeholder="Ex.: 104582"
+                   class="w-full px-3.5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm sm:text-base font-bold font-mono focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+          </div>
+        </div>
+
+        <!-- Seleção de Função (5 Perfis) -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
+            3. Selecione sua Função *
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" id="roleSelector">
+            <button type="button" data-role="Operador Logístico"
+                    class="role-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-left transition active:scale-98">
+              <div class="flex items-center gap-2 font-extrabold text-xs sm:text-sm">
+                <span class="text-lg">📦</span><span>Operador Logístico</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                Instalar App → Operação → Estoquista → Certificado
+              </p>
+            </button>
+
+            <button type="button" data-role="Estoquista"
+                    class="role-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-left transition active:scale-98">
+              <div class="flex items-center gap-2 font-extrabold text-xs sm:text-sm">
+                <span class="text-lg">📥</span><span>Estoquista</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                Instalar App → Estoquista → Certificado
+              </p>
+            </button>
+
+            <button type="button" data-role="Motorista"
+                    class="role-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-left transition active:scale-98">
+              <div class="flex items-center gap-2 font-extrabold text-xs sm:text-sm">
+                <span class="text-lg">🚛</span><span>Motorista</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                Instalar App → Motorista (PIN) → Certificado
+              </p>
+            </button>
+
+            <button type="button" data-role="Liderança do Turno"
+                    class="role-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-left transition active:scale-98">
+              <div class="flex items-center gap-2 font-extrabold text-xs sm:text-sm">
+                <span class="text-lg">🧭</span><span>Liderança do Turno</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                Instalar App → Liderança → Certificado
+              </p>
+            </button>
+
+            <button type="button" data-role="Admin Geral"
+                    class="role-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-left transition active:scale-98">
+              <div class="flex items-center gap-2 font-extrabold text-xs sm:text-sm">
+                <span class="text-lg">👑</span><span>Admin Geral</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                Instalar App → Admin Geral → Certificado
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Seleção de Turno A, B, C (e Geral para Admin Geral) -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
+            4. Selecione o Turno *
+          </span>
+          <div class="grid grid-cols-3 gap-2" id="shiftSelector">
+            <button type="button" data-shift="Turno A"
+                    class="shift-btn py-3 px-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition active:scale-95">
+              <span class="w-3 h-3 rounded-full bg-sky-500"></span>
+              <span>Turno A</span>
+            </button>
+            <button type="button" data-shift="Turno B"
+                    class="shift-btn py-3 px-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition active:scale-95">
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <span>Turno B</span>
+            </button>
+            <button type="button" data-shift="Turno C"
+                    class="shift-btn py-3 px-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition active:scale-95">
+              <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+              <span>Turno C</span>
+            </button>
+            <button id="shiftBtnGeral" type="button" data-shift="Geral / Todos os Turnos"
+                    class="shift-btn hidden py-3 px-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition active:scale-95">
+              <span class="w-3 h-3 rounded-full bg-purple-500"></span>
+              <span>Geral / Todos</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Botão Iniciar Trilha Exclusiva -->
+        <button id="startTrainingBtn" type="button"
+                class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black text-sm sm:text-base shadow-md transition active:scale-98">
+          🚀 Iniciar Meu Treinamento Exclusivo
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TELA DE BLOQUEIO ANTES DE INICIAR O TREINAMENTO           -->
+    <!-- ========================================================= -->
+    <section id="lockedWelcomeBox" class="bg-white dark:bg-slate-900 border-2 border-dashed border-cyan-500/50 rounded-2xl p-6 sm:p-8 text-center space-y-3 shadow-sm">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-2xl">
+        🔒
+      </div>
+      <h3 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">
+        Treinamento Exclusivo Bloqueado
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
+        Preencha seu <strong>Nome</strong>, <strong>Matrícula</strong>, escolha sua <strong>Função</strong> e <strong>Turno</strong> acima, e toque em <strong>"Iniciar Meu Treinamento Exclusivo"</strong>.
+      </p>
+      <div id="missingFieldsHint" class="inline-block px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-xs font-bold text-amber-800 dark:text-amber-300">
+        Falta preencher: Nome Completo, Matrícula, Função e Turno
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ABA 0 (OBRIGATÓRIA EM TODAS AS TRILHAS): INSTALAR & ACESSO -->
+    <!-- ========================================================= -->
+    <div id="tab-instalar" class="tab-panel hidden space-y-4">
+      <div class="bg-gradient-to-br from-slate-800 via-cyan-900 to-blue-900 text-white rounded-2xl p-5 shadow-md">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-extrabold mb-2">PASSO 0 · PARA QUEM NUNCA USOU UM WEB APP</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Como Instalar no Celular e Fazer o Primeiro Acesso</h2>
+        <p class="text-sm text-cyan-50 mt-1.5">
+          O sistema BYD funciona direto pelo navegador do seu celular, sem precisar baixar nada na loja de aplicativos. Siga os 3 passos visuais abaixo:
+        </p>
+      </div>
+
+      <!-- Passo 0.1 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="inst-1">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300 font-extrabold flex items-center justify-center shrink-0">0.1</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Abrir o Link Oficial no Navegador</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Toque no link oficial enviado no grupo da operação pelo <strong>Google Chrome</strong> (Android) ou <strong>Safari</strong> (iPhone).
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-cyan-400 uppercase mb-2">🖼️ Gravura — Barra de Endereço do Celular</div>
+          <div class="max-w-md mx-auto rounded-xl bg-[#131A2A] border border-slate-700 p-2.5 flex items-center gap-2 text-xs">
+            <span class="text-emerald-400 font-bold">🔒</span>
+            <span class="font-mono text-slate-200 truncate">ericmiranda2016-pixel.github.io/entrega-materiais-by</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo 0.2 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="inst-2">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300 font-extrabold flex items-center justify-center shrink-0">0.2</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Instalar Ícone na Tela Inicial (Android e iPhone)</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Crie o atalho na tela inicial para abrir o app BYD com 1 toque, mesmo com oscilação de internet no galpão:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Gravura Android -->
+          <div class="rounded-2xl bg-[#0B0F19] border border-emerald-500/40 p-3.5 text-white space-y-2">
+            <div class="text-[11px] font-extrabold text-emerald-400 uppercase">🤖 Android (Google Chrome)</div>
+            <div class="rounded-xl bg-[#131A2A] border border-slate-700 p-2.5 text-xs space-y-1.5">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+                <span class="text-slate-300">1. Toque nos 3 pontinhos no canto superior</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800 font-black text-cyan-300">⋮</span>
+              </div>
+              <div class="p-2 rounded-lg bg-emerald-950/60 border border-emerald-500 font-bold text-emerald-200">
+                2. Toque em "Instalar aplicativo" ou "Adicionar à tela inicial" 👈
+              </div>
+            </div>
+          </div>
+
+          <!-- Gravura iPhone -->
+          <div class="rounded-2xl bg-[#0B0F19] border border-sky-500/40 p-3.5 text-white space-y-2">
+            <div class="text-[11px] font-extrabold text-sky-400 uppercase">🍎 iPhone (Safari)</div>
+            <div class="rounded-xl bg-[#131A2A] border border-slate-700 p-2.5 text-xs space-y-1.5">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+                <span class="text-slate-300">1. Toque no ícone Compartilhar na barra inferior</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800 font-black text-sky-300">⬆️</span>
+              </div>
+              <div class="p-2 rounded-lg bg-sky-950/60 border border-sky-500 font-bold text-sky-200">
+                2. Role para baixo e toque em "Adicionar à Tela de Início" 👈
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo 0.3 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="inst-3">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300 font-extrabold flex items-center justify-center shrink-0">0.3</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Como Fazer Login no App BYD</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          <strong>Operador, Estoquista, Liderança e Admin Geral</strong> digitam <strong>Matrícula + PIN de 4 dígitos</strong>.<br />
+          <strong>Motorista</strong> digita <strong>APENAS o PIN de 4 dígitos</strong> (campo Matrícula fica vazio).
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-white">
+          <div class="rounded-2xl bg-[#0B0F19] border border-cyan-500/40 p-3 text-xs space-y-2">
+            <div class="text-[11px] font-bold text-cyan-400 uppercase">📦 Operação / Estoque / Líder / Admin</div>
+            <div class="px-2.5 py-2 rounded-lg bg-[#131A2A] border border-slate-700 font-mono">Matrícula: <span class="text-cyan-300 font-bold">104582</span></div>
+            <div class="px-2.5 py-2 rounded-lg bg-[#131A2A] border border-cyan-500 font-mono">PIN (4 dígitos): <span class="text-cyan-300 font-bold">••••</span></div>
+          </div>
+          <div class="rounded-2xl bg-[#0B0F19] border border-amber-500/40 p-3 text-xs space-y-2">
+            <div class="text-[11px] font-bold text-amber-400 uppercase">🚛 Motorista / Rebocador</div>
+            <div class="px-2.5 py-2 rounded-lg bg-[#131A2A] border border-slate-800 text-slate-500 italic">Matrícula: (Opcional — deixe vazio)</div>
+            <div class="px-2.5 py-2 rounded-lg bg-[#131A2A] border border-amber-500 font-mono">PIN (4 dígitos): <span class="text-amber-300 font-bold">••••</span> 👈</div>
+          </div>
+        </div>
+      </article>
+
+      <div class="flex justify-end">
+        <button id="finishInstallStepBtn" type="button"
+                class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-xs sm:text-sm shadow-md transition">
+          Entendi como instalar e entrar → Ir para o Treinamento Prático
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ABA: TREINAMENTO OPERAÇÃO (EXCLUSIVO OPERADOR LOGÍSTICO)  -->
+    <!-- ========================================================= -->
+    <div id="tab-operador" class="tab-panel hidden space-y-4">
+      <div class="bg-gradient-to-br from-blue-700 to-cyan-700 text-white rounded-2xl p-5 shadow-md">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-extrabold mb-2">MÓDULO 1 DE 2 · ABA DO APP: 📦 OPERAÇÃO</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Passo a Passo Visual do Operador Logístico</h2>
+        <p class="text-sm text-cyan-50 mt-1.5">
+          Siga as 5 etapas reais da tela de Operação e finalize a <strong>Prática Interativa</strong> abaixo para seguir automaticamente ao módulo de <strong>Estoquista</strong>.
+        </p>
+      </div>
+
+      <!-- ETAPA 1 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="op-etapa-1">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-extrabold flex items-center justify-center shrink-0">1</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Etapa 1: Lote Ativo</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Escolha um <strong>lote aberto</strong> na lista ou toque em <strong>"＋ Novo Lote"</strong> informando o Modelo (EQE, HA2, SA2/SA6, SC3 ou PBP) e a identificação.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-cyan-400 uppercase mb-2">🖼️ Gravura da Tela — Bloco 1: Lote Ativo</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-200">1. Lote Ativo</span>
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-600 text-white text-[11px] font-extrabold">＋ Novo Lote 👈</span>
+            </div>
+            <div class="px-3 py-2.5 rounded-lg bg-[#0B0F19] border border-cyan-500/70 text-xs font-bold text-slate-100 flex items-center justify-between">
+              <span>EQE 345  ·  EQE  ·  Turno B</span>
+              <span class="text-cyan-400">▾</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ETAPA 2 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="op-etapa-2">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-extrabold flex items-center justify-center shrink-0">2</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Etapa 2: Material / Componente</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Toque no botão do <strong>material desejado</strong>. Cada botão mostra <strong>Meta</strong>, <strong>Enviado</strong> e <strong>Saldo</strong> restante.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-cyan-400 uppercase mb-2">🖼️ Gravura da Tela — Bloco 2: Material / Componente</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="p-2.5 rounded-xl bg-cyan-950/60 border-2 border-cyan-400">
+                <div class="text-xs font-extrabold text-white">Aramados baixos 👈</div>
+                <div class="text-[10px] text-cyan-200 mt-0.5">META 60 · ENVIADO 40 · SALDO 20</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#0B0F19] border border-slate-700">
+                <div class="text-xs font-bold text-slate-200">Aramados altos</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">META 38 · ENVIADO 20 · SALDO 18</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#0B0F19] border border-slate-700">
+                <div class="text-xs font-bold text-slate-200">Caixarias</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">META 135 · ENVIADO 90 · SALDO 45</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ETAPA 3 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="op-etapa-3">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-extrabold flex items-center justify-center shrink-0">3</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Etapa 3: Quantidade de Paletes</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Defina a quantidade com <strong>"−"</strong>, <strong>"＋"</strong>, <strong>"+1"</strong>, <strong>"+5"</strong>, <strong>"+10"</strong> ou <strong>"✓ COMPLETAR SALDO"</strong>, e toque em <strong>"＋ Adicionar Material à Carga"</strong>.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-cyan-400 uppercase mb-2">🖼️ Gravura da Tela — Bloco 3: Quantidade de Paletes</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2.5">
+            <div class="grid grid-cols-4 gap-1.5 text-[11px] font-extrabold text-center">
+              <div class="py-1.5 rounded bg-slate-800">+1</div>
+              <div class="py-1.5 rounded bg-slate-800">+5</div>
+              <div class="py-1.5 rounded bg-slate-800">+10</div>
+              <div class="py-1.5 rounded bg-emerald-900/60 border border-emerald-500 text-emerald-300">✓ COMPLETAR</div>
+            </div>
+            <div class="py-2.5 rounded-xl bg-blue-600 text-center text-xs font-extrabold">
+              ＋ Adicionar Material à Carga 👈 TOQUE AQUI
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ETAPA 4 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="op-etapa-4">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-extrabold flex items-center justify-center shrink-0">4</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Etapa 4: Carga da Viagem</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Confira os materiais adicionados. Se a viagem levar mais de um material ou lote, repita os passos 1, 2 e 3 antes de gravar.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-cyan-400 uppercase mb-2">🖼️ Gravura da Tela — Bloco 4: Carga da Viagem</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2">
+            <div class="p-2.5 rounded-lg bg-[#0B0F19] border border-slate-800 flex items-center justify-between text-xs">
+              <div>
+                <div class="font-bold text-slate-100">EQE 345 · Aramados baixos</div>
+                <div class="text-[11px] text-slate-400">EQE · 10 paletes</div>
+              </div>
+              <span class="px-2 py-1 rounded bg-rose-950 text-rose-300 border border-rose-800 text-[10px] font-bold">Remover</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ETAPA 5 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="op-etapa-5">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-extrabold flex items-center justify-center shrink-0">5</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Etapa 5: Transporte e Evidência</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Escolha o <strong>Motorista</strong>, escolha a <strong>Frota / Rebocador</strong>, anexe foto opcional, toque em <strong>"✓ Gravar Viagem"</strong> e depois em <strong>"📲 WhatsApp"</strong>.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-cyan-400 uppercase mb-2">🖼️ Gravura da Tela — Bloco 5: Transporte e Evidência</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-slate-700">👤 ANGELO ▾</div>
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-slate-700">🚛 FROTA 19 ▾</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-extrabold text-center">
+              <div class="py-2.5 rounded-xl bg-emerald-600 text-white">✓ Gravar Viagem 👈 1º</div>
+              <div class="py-2.5 rounded-xl bg-cyan-600 text-white">📲 WhatsApp 👈 2º</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRÁTICA INTERATIVA: OPERADOR -->
+      <section id="simOperadorBox" class="rounded-2xl bg-[#0B0F19] text-slate-100 border-2 border-cyan-500 shadow-xl overflow-hidden">
+        <div class="bg-[#131A2A] border-b border-[#243049] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-black tracking-widest text-cyan-400 uppercase">PRÁTICA INTERATIVA (IDÊNTICA AO APP REAL)</div>
+            <div class="text-xs sm:text-sm font-extrabold text-white">BYD AUTO BRASIL · ENTREGA DE MATERIAIS</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="simOpShiftTag" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200">Turno B</span>
+            <span id="simOpBadge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-300">Pendente</span>
+          </div>
+        </div>
+
+        <div class="p-4 space-y-3.5">
+          <div id="simOpInstruction" class="p-3 rounded-xl bg-cyan-950/70 border border-cyan-500/50 text-xs sm:text-sm font-bold text-cyan-200">
+            👉 Etapa 1 e 2: Escolha o Lote e o Material abaixo.
+          </div>
+
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">1. Lote Ativo</h4>
+              <button id="simOpNewLotBtn" type="button"
+                      class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-extrabold transition">
+                ＋ Novo Lote
+              </button>
+            </div>
+            <select id="simOpLotSelect"
+                    class="w-full px-3 py-2.5 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-cyan-500">
+              <option value="EQE 345|EQE">EQE 345  ·  EQE · Turno B</option>
+              <option value="HA2 102|HA2">HA2 102  ·  HA2 · Turno B</option>
+            </select>
+          </div>
+
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">2. Material / Componente</h4>
+              <div id="simOpMetaBadges" class="flex flex-wrap gap-1.5 text-[10px] font-bold"></div>
+            </div>
+            <div id="simOpComponentGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+          </div>
+
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">3. Quantidade de Paletes</h4>
+              <span id="simOpCompMetaLabel" class="text-[11px] font-extrabold text-cyan-300">SELECIONE O MATERIAL</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 items-center">
+              <button type="button" data-sim-step="-1" class="sim-op-qty py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-black text-base active:scale-95">−</button>
+              <input id="simOpQtyInput" type="number" min="0" value="0" class="w-full py-2.5 rounded-xl bg-[#0B0F19] border border-[#243049] text-center font-black text-base text-white" />
+              <button type="button" data-sim-step="1" class="sim-op-qty py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-black text-base active:scale-95">＋</button>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" data-sim-step="1" class="sim-op-qty py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-extrabold">+1</button>
+              <button type="button" data-sim-step="5" class="sim-op-qty py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-extrabold">+5</button>
+              <button type="button" data-sim-step="10" class="sim-op-qty py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-extrabold">+10</button>
+              <button id="simOpCompleteSaldoBtn" type="button" class="py-2 px-1 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-600 text-emerald-300 text-[11px] font-extrabold truncate">
+                ✓ COMPLETAR SALDO (0)
+              </button>
+            </div>
+
+            <button id="simOpAddBtn" type="button"
+                    class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white font-extrabold text-xs sm:text-sm transition">
+              ＋ Adicionar Material à Carga
+            </button>
+          </div>
+
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">4. Carga da Viagem</h4>
+              <span id="simOpTripSummary" class="text-xs font-extrabold text-cyan-300">0 itens | 0 paletes</span>
+            </div>
+            <div id="simOpCartBox" class="space-y-1.5 text-xs text-slate-400">
+              <div class="p-2.5 rounded-lg bg-[#0B0F19] border border-slate-800">Adicione um ou mais materiais para montar a carga.</div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <h4 class="text-xs sm:text-sm font-extrabold text-white">5. Transporte e Evidência</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Motorista</label>
+                <select id="simOpDriverSelect" class="w-full px-3 py-2.5 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white">
+                  <option value="">Selecione o motorista...</option>
+                  <option value="ANGELO">ANGELO</option>
+                  <option value="CARLOS SILVA">CARLOS SILVA</option>
+                  <option value="ROBERTO LIMA">ROBERTO LIMA</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Frota / Rebocador</label>
+                <select id="simOpFleetSelect" class="w-full px-3 py-2.5 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white">
+                  <option value="">Selecione a frota...</option>
+                  <option value="FROTA 19">FROTA 19</option>
+                  <option value="FROTA 07">FROTA 07</option>
+                  <option value="FROTA 22">FROTA 22</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <button id="simOpPhotoBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition">
+                📷 Anexar Foto (Opcional)
+              </button>
+              <span id="simOpPhotoStatus" class="text-[11px] text-slate-400">Nenhuma foto</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button id="simOpSaveBtn" type="button" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow transition">
+                ✓ Gravar Viagem
+              </button>
+              <button id="simOpWaBtn" type="button" class="py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-xs sm:text-sm shadow transition">
+                📲 WhatsApp
+              </button>
+            </div>
+
+            <div id="simOpReportPreviewWrap" class="hidden pt-2">
+              <div class="text-[11px] font-bold text-emerald-400 mb-1">📄 Relatório Gerado pelo App:</div>
+              <pre id="simOpReportPreview" class="whitespace-pre-wrap font-mono text-[11px] bg-[#0B0F19] text-emerald-300 p-3 rounded-xl border border-emerald-700/60"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex justify-end">
+        <button type="button" data-go-tab="estoque" class="px-5 py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-xs sm:text-sm shadow">
+          Avançar para Treinamento Estoquista →
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ABA: TREINAMENTO ESTOQUISTA (OPERADOR E ESTOQUISTA)        -->
+    <!-- ========================================================= -->
+    <div id="tab-estoque" class="tab-panel hidden space-y-4">
+      <div class="bg-gradient-to-br from-emerald-700 to-teal-800 text-white rounded-2xl p-5 shadow-md">
+        <span id="estHeaderTag" class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-extrabold mb-2">ABA DO APP: 📥 ESTOQUE</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Passo a Passo Visual do Estoquista</h2>
+        <p class="text-sm text-emerald-50 mt-1.5">
+          Registre entradas de paletes recebidos no galpão e acompanhe os saldos em tempo real. Ao concluir a prática abaixo, você irá direto para o seu <strong>Certificado</strong>!
+        </p>
+      </div>
+
+      <!-- Passo Estoque 1 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="est-1">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-extrabold flex items-center justify-center shrink-0">1</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Registrar Entrada de Material no Estoque</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Na aba <strong>📥 Estoque</strong>, selecione o <strong>Lote</strong>, o <strong>Componente</strong> que chegou no galpão, a <strong>Quantidade</strong> e toque em <strong>"＋ Registrar Entrada no Estoque"</strong>.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-emerald-400 uppercase mb-2">🖼️ Gravura da Tela — Entrada de Material no Estoque</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-slate-700">Lote: EQE 345 ▾</div>
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-slate-700">Caixarias ▾</div>
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-emerald-500 font-bold text-emerald-300">Qtd: +20</div>
+            </div>
+            <div class="py-2.5 rounded-xl bg-emerald-600 text-center font-extrabold text-white">
+              ＋ Registrar Entrada no Estoque 👈 TOQUE AQUI
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Estoque 2 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="est-2">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-extrabold flex items-center justify-center shrink-0">2</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Conferir Tabela "Saldo Atual em Estoque" e Alertas</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Confira as colunas <strong>Entrado</strong>, <strong>Enviado</strong> e <strong>Em Estoque</strong>. Se um operador enviar paletes antes da entrada ser lançada, aparece um alerta amarelo com saldo negativo até você lançar a entrada.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-emerald-400 uppercase mb-2">🖼️ Gravura da Tela — Saldo Atual em Estoque</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 text-xs space-y-1.5">
+            <div class="grid grid-cols-4 font-bold text-slate-400 border-b border-slate-800 pb-1">
+              <span>Material</span><span class="text-center">Entrado</span><span class="text-center">Enviado</span><span class="text-right">Em Estoque</span>
+            </div>
+            <div class="grid grid-cols-4 items-center py-1">
+              <span class="font-bold">Aramados baixos</span><span class="text-center text-emerald-400">50</span><span class="text-center text-cyan-400">40</span><span class="text-right font-extrabold text-emerald-300">+10</span>
+            </div>
+            <div class="grid grid-cols-4 items-center py-1 bg-amber-950/40 rounded px-1">
+              <span class="font-bold text-amber-200">Caixarias</span><span class="text-center text-emerald-400">20</span><span class="text-center text-cyan-400">30</span><span class="text-right font-extrabold text-rose-400">⚠️ -10</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRÁTICA INTERATIVA: ESTOQUISTA -->
+      <section class="rounded-2xl bg-[#0B0F19] text-slate-100 border-2 border-emerald-500 shadow-xl overflow-hidden">
+        <div class="bg-[#131A2A] border-b border-[#243049] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-black tracking-widest text-emerald-400 uppercase">PRÁTICA INTERATIVA (IDÊNTICA AO APP REAL)</div>
+            <div class="text-xs sm:text-sm font-extrabold text-white">📥 CONTROLE DE ENTRADAS &amp; SALDO DE ESTOQUE</div>
+          </div>
+          <span id="simEstBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300">Pendente</span>
+        </div>
+
+        <div class="p-4 space-y-3.5">
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <h4 class="text-xs sm:text-sm font-extrabold text-white">Entrada de Material no Estoque (Resolva a divergência de Caixarias)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Lote</label>
+                <select id="simEstLotSelect" class="w-full px-3 py-2.5 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white">
+                  <option value="EQE 345">EQE 345 · EQE</option>
+                  <option value="HA2 102">HA2 102 · HA2</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Componente</label>
+                <select id="simEstCompSelect" class="w-full px-3 py-2.5 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white">
+                  <option value="Caixarias">Caixarias (⚠️ -10)</option>
+                  <option value="Aramados baixos">Aramados baixos (+10)</option>
+                  <option value="Aramados altos">Aramados altos (+5)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Quantidade Recebida</label>
+                <input id="simEstQtyInput" type="number" min="1" value="15"
+                       class="w-full px-3 py-2.5 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-extrabold text-emerald-300" />
+              </div>
+            </div>
+            <button id="simEstBtn" type="button"
+                    class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow transition active:scale-95">
+              ＋ Registrar Entrada no Estoque
+            </button>
+          </div>
+
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">Saldo Atual em Estoque</h4>
+              <span class="text-[11px] text-slate-400">Atualização ao vivo</span>
+            </div>
+            <div id="simEstTable" class="space-y-1.5 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex justify-end">
+        <button type="button" data-go-tab="concluir" class="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow">
+          Avançar para Certificado →
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ABA: TREINAMENTO MOTORISTA (EXCLUSIVO MOTORISTA)          -->
+    <!-- ========================================================= -->
+    <div id="tab-motorista" class="tab-panel hidden space-y-4">
+      <div class="bg-gradient-to-br from-amber-600 to-orange-700 text-white rounded-2xl p-5 shadow-md">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-extrabold mb-2">PAINEL EXCLUSIVO DO CONDUTOR: 🚛 FROTAS</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Passo a Passo Visual do Motorista / Rebocador</h2>
+        <p class="text-sm text-amber-50 mt-1.5">
+          Acesso rápido só com PIN de 4 dígitos e botões grandes para registrar cada ciclo da viagem. Ao concluir a prática abaixo, você irá direto para o seu <strong>Certificado</strong>!
+        </p>
+      </div>
+
+      <!-- Passo Motorista 1 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="mot-1">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 font-extrabold flex items-center justify-center shrink-0">1</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Escolher a Frota / Rebocador no Início do Turno</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Após entrar com seu PIN de 4 dígitos, toque no botão correspondente ao <strong>Rebocador / Frota</strong> que você está operando hoje.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-amber-400 uppercase mb-2">🖼️ Gravura da Tela — Seleção de Frota</div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs font-extrabold">
+            <div class="p-3 rounded-xl bg-amber-950/60 border-2 border-amber-400 text-amber-200">🚛 FROTA 19 👈</div>
+            <div class="p-3 rounded-xl bg-[#131A2A] border border-slate-700 text-slate-300">🚛 FROTA 07</div>
+            <div class="p-3 rounded-xl bg-[#131A2A] border border-slate-700 text-slate-300">🚛 FROTA 22</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Motorista 2 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="mot-2">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 font-extrabold flex items-center justify-center shrink-0">2</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Registrar o Ciclo Completo da Viagem</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Toque nos botões na ordem real da viagem: <strong>1. Iniciar Viagem</strong> (saída do galpão) → <strong>2. Chegada no Destino / Descarga</strong> → <strong>3. Concluir Viagem / Disponível</strong>.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-amber-400 uppercase mb-2">🖼️ Gravura da Tela — Botões de Ciclo do Motorista</div>
+          <div class="space-y-2 text-xs font-extrabold">
+            <div class="p-2.5 rounded-xl bg-cyan-700/80 border border-cyan-400">1. Iniciar Viagem / Saída 🚀</div>
+            <div class="p-2.5 rounded-xl bg-emerald-700/80 border border-emerald-400">2. Chegada no Destino / Descarga 📦</div>
+            <div class="p-2.5 rounded-xl bg-blue-700/80 border border-blue-400">3. Concluir Viagem / Disponível 🏁</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRÁTICA INTERATIVA: MOTORISTA -->
+      <section class="rounded-2xl bg-[#0B0F19] text-slate-100 border-2 border-amber-500 shadow-xl overflow-hidden">
+        <div class="bg-[#131A2A] border-b border-[#243049] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-black tracking-widest text-amber-400 uppercase">PRÁTICA INTERATIVA (IDÊNTICA AO APP REAL)</div>
+            <div class="text-xs sm:text-sm font-extrabold text-white">🚛 PAINEL DO MOTORISTA · CONTROLE DE CICLOS</div>
+          </div>
+          <span id="simMotBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300">Pendente</span>
+        </div>
+
+        <div class="p-4 space-y-3.5">
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2">
+            <label class="block text-xs font-extrabold text-slate-200">Selecione sua Frota / Rebocador</label>
+            <select id="simMotFleetSelect" class="w-full px-3 py-2.5 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs sm:text-sm font-extrabold text-amber-300">
+              <option value="FROTA 19">FROTA 19 · Rebocador Elétrico</option>
+              <option value="FROTA 07">FROTA 07 · Rebocador Elétrico</option>
+              <option value="FROTA 22">FROTA 22 · Rebocador Elétrico</option>
+            </select>
+          </div>
+
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold text-slate-400">STATUS OPERACIONAL AO VIVO</div>
+              <div id="simMotStatus" class="text-xs sm:text-sm font-extrabold text-amber-300 mt-0.5">
+                🟡 NO PÁTIO · Aguardando início da viagem
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-[10px] font-bold text-slate-400">TEMPO DO CICLO</div>
+              <div id="simMotTimer" class="font-mono text-base font-black text-cyan-400">00:00</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button id="simMotStep1" type="button"
+                    class="w-full py-3.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-xs sm:text-sm shadow transition text-left flex items-center justify-between">
+              <span>1. Iniciar Viagem / Saída</span>
+              <span>🚀</span>
+            </button>
+            <button id="simMotStep2" type="button" disabled
+                    class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-extrabold text-xs sm:text-sm shadow transition text-left flex items-center justify-between">
+              <span>2. Chegada no Destino / Descarga</span>
+              <span>📦</span>
+            </button>
+            <button id="simMotStep3" type="button" disabled
+                    class="w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white font-extrabold text-xs sm:text-sm shadow transition text-left flex items-center justify-between">
+              <span>3. Concluir Viagem / Disponível</span>
+              <span>🏁</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex justify-end">
+        <button type="button" data-go-tab="concluir" class="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow">
+          Avançar para Certificado →
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ABA: TREINAMENTO LIDERANÇA DO TURNO (EXCLUSIVO LIDERANÇA) -->
+    <!-- ========================================================= -->
+    <div id="tab-lider" class="tab-panel hidden space-y-4">
+      <div class="bg-gradient-to-br from-indigo-700 to-blue-800 text-white rounded-2xl p-5 shadow-md">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-extrabold mb-2">PERFIL GESTÃO: 🧭 LIDERANÇA DO TURNO (LIDER_TURNO)</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Passo a Passo da Liderança do Turno</h2>
+        <p class="text-sm text-indigo-100 mt-1.5">
+          Aprenda a cadastrar sua equipe, inserir motoristas e números de frotas no seu turno, abrir/encerrar o turno, acompanhar relatórios no Cockpit e monitorar as frotas no pátio.
+        </p>
+      </div>
+
+      <!-- Passo Líder 1 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="lid-1">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-extrabold flex items-center justify-center shrink-0">1</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Cadastrar Operadores, Estoquistas, Suporte e Motoristas</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Toque na aba <strong>"⚙️ Cadastros"</strong> → seção <strong>"Equipe e Acessos do Turno"</strong>. Preencha <strong>Matrícula</strong>, <strong>PIN (4 dígitos)</strong>, <strong>Nome Completo</strong>, selecione o <strong>Perfil</strong> (<code>OPERADOR</code>, <code>ESTOQUISTA</code>, <code>MOTORISTA</code> ou <code>SUPORTE_TURNO</code>), deixe Status <strong>ATIVO</strong> e clique em <strong>"＋ Cadastrar funcionário"</strong>. O turno já vem travado automaticamente no seu turno!
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-indigo-400 uppercase mb-2">🖼️ Gravura da Tela — ⚙️ Cadastros → Equipe e Acessos do Turno</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2 text-xs">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-slate-700 font-mono">Matrícula: 10892</div>
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-slate-700 font-mono">PIN: 2580</div>
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-slate-700">OPERADOR ▾</div>
+              <div class="px-2.5 py-2 rounded-lg bg-slate-800 border border-indigo-500 text-indigo-300 font-bold">🔒 Turno B</div>
+            </div>
+            <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-slate-700">Nome Completo: JOÃO PEDRO SANTOS</div>
+            <div class="py-2 rounded-xl bg-indigo-600 text-center font-extrabold">＋ Cadastrar funcionário 👈 TOQUE AQUI</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Líder 2 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="lid-2">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-extrabold flex items-center justify-center shrink-0">2</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Inserir Nomes de Motoristas e Números das Frotas no Turno</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Na mesma aba <strong>"⚙️ Cadastros"</strong> → seção <strong>"Motoristas e Frotas do Turno"</strong>: escolha o Tipo (<strong>MOTORISTA</strong> ou <strong>FROTA / REBOCADOR</strong>), digite o <strong>Nome do motorista</strong> ou o <strong>Número da frota</strong> (ex.: <code>19</code>), deixe Status <strong>ATIVO</strong> e clique em <strong>"＋ Cadastrar motorista / frota"</strong> para liberar imediatamente na tela dos operadores.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-indigo-400 uppercase mb-2">🖼️ Gravura da Tela — ⚙️ Cadastros → Motoristas e Frotas do Turno</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-cyan-500 font-bold text-cyan-300">FROTA / REBOCADOR ▾</div>
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-slate-700 font-mono">Número: 19</div>
+              <div class="px-2.5 py-2 rounded-lg bg-emerald-950/60 border border-emerald-500 text-emerald-300 font-bold">Status: ATIVO</div>
+            </div>
+            <div class="py-2 rounded-xl bg-cyan-600 text-center font-extrabold">＋ Cadastrar motorista / frota 👈 TOQUE AQUI</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Líder 3 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="lid-3">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-extrabold flex items-center justify-center shrink-0">3</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Abrir e Encerrar o Turno na Operação</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Na aba <strong>"📦 Operação"</strong>, use o botão <strong>"🔒 Encerrar Turno"</strong> ao final do expediente para bloquear lançamentos fora de horário e <strong>"🔓 Abrir Turno"</strong> no início do próximo turno.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-indigo-400 uppercase mb-2">🖼️ Gravura da Tela — Controle de Abertura/Fechamento do Turno</div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-extrabold text-center">
+            <div class="py-2.5 rounded-xl bg-emerald-950/70 border border-emerald-500 text-emerald-300">🔓 Abrir Turno</div>
+            <div class="py-2.5 rounded-xl bg-rose-950/70 border border-rose-500 text-rose-300">🔒 Encerrar Turno 👈</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Líder 4 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="lid-4">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-extrabold flex items-center justify-center shrink-0">4</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Verificar Relatórios e Cockpit Bilíngue (PT/ZH)</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Abra a aba <strong>"📊 Cockpit"</strong> para acompanhar <strong>Progresso dos Lotes</strong>, <strong>Volume por Modelo</strong>, <strong>Produtividade por Motorista</strong>, <strong>Auditoria de Lançamentos</strong> e gerar o <strong>"📋 Relatório Bilíngue (PT/ZH)"</strong>.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-indigo-400 uppercase mb-2">🖼️ Gravura da Tela — 📊 Cockpit &amp; Relatório Bilíngue</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2 text-xs">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-lg bg-[#0B0F19] border border-slate-800"><span class="text-cyan-400 font-black">84%</span><div class="text-[10px] text-slate-400">Progresso Lotes</div></div>
+              <div class="p-2 rounded-lg bg-[#0B0F19] border border-slate-800"><span class="text-emerald-400 font-black">195</span><div class="text-[10px] text-slate-400">Paletes Turno</div></div>
+              <div class="p-2 rounded-lg bg-[#0B0F19] border border-slate-800"><span class="text-amber-400 font-black">14</span><div class="text-[10px] text-slate-400">Viagens</div></div>
+            </div>
+            <div class="py-2 rounded-xl bg-cyan-600 text-center font-extrabold">📋 Gerar Relatório Bilíngue (PT/ZH) 👈</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Líder 5 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="lid-5">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-extrabold flex items-center justify-center shrink-0">5</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Verificar e Registrar Frotas no Pátio</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Abra a aba <strong>"🚛 Frotas"</strong> para acompanhar em tempo real os rebocadores disponíveis no pátio, viagens em trânsito, tempos de ciclo e histórico de registros da frota.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-indigo-400 uppercase mb-2">🖼️ Gravura da Tela — 🚛 Monitoramento de Frotas</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between p-2 rounded-lg bg-[#0B0F19] border border-emerald-500/40">
+              <span class="font-extrabold">🚛 FROTA 19 · ANGELO</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 text-[10px] font-bold">● DISPONÍVEL NO PÁTIO</span>
+            </div>
+            <div class="flex items-center justify-between p-2 rounded-lg bg-[#0B0F19] border border-cyan-500/40">
+              <span class="font-extrabold">🚛 FROTA 07 · CARLOS SILVA</span>
+              <span class="px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 text-[10px] font-bold">🚀 EM TRÂNSITO (06 min)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRÁTICA INTERATIVA: LIDERANÇA DO TURNO -->
+      <section class="rounded-2xl bg-[#0B0F19] text-slate-100 border-2 border-indigo-500 shadow-xl overflow-hidden">
+        <div class="bg-[#131A2A] border-b border-[#243049] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-black tracking-widest text-indigo-400 uppercase">PRÁTICA INTERATIVA DA LIDERANÇA</div>
+            <div class="text-xs sm:text-sm font-extrabold text-white">🧭 PAINEL DE GESTÃO DO TURNO · CADASTROS, COCKPIT &amp; FROTAS</div>
+          </div>
+          <span id="simLidBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300">Pendente (0/3 etapas)</span>
+        </div>
+
+        <div class="p-4 space-y-3.5">
+          <!-- Etapa Prática 1: Cadastrar Operador/Motorista -->
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">1. Cadastrar Operador / Motorista na Equipe do Turno</h4>
+              <span id="simLidStep1Tag" class="text-[11px] font-extrabold text-amber-300">⬜ Pendente</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="simLidEmpMat" type="text" placeholder="Matrícula (ex: 10945)" value="10945"
+                     class="px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-mono text-white" />
+              <input id="simLidEmpPin" type="text" maxlength="4" placeholder="PIN (4 dígitos)" value="4321"
+                     class="px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-mono text-white" />
+              <select id="simLidEmpRole" class="px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white">
+                <option value="OPERADOR">OPERADOR</option>
+                <option value="ESTOQUISTA">ESTOQUISTA</option>
+                <option value="MOTORISTA">MOTORISTA</option>
+                <option value="SUPORTE_TURNO">SUPORTE_TURNO</option>
+              </select>
+            </div>
+            <input id="simLidEmpName" type="text" placeholder="Nome Completo do Colaborador..." value="LUCAS OLIVEIRA"
+                   class="w-full px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white" />
+            <button id="simLidAddEmpBtn" type="button"
+                    class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs transition">
+              ＋ Cadastrar funcionário no Turno
+            </button>
+            <div id="simLidEmpList" class="text-[11px] text-emerald-300 font-semibold"></div>
+          </div>
+
+          <!-- Etapa Prática 2: Inserir Motorista e Frota no Turno -->
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">2. Inserir Nome de Motorista e Número da Frota no Turno</h4>
+              <span id="simLidStep2Tag" class="text-[11px] font-extrabold text-amber-300">⬜ Pendente</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="simLidDriverName" type="text" placeholder="Nome do Motorista (ex: MARCOS PAULO)" value="MARCOS PAULO"
+                     class="px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white" />
+              <input id="simLidFleetNum" type="text" placeholder="Nº da Frota (ex: 24)" value="24"
+                     class="px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-mono font-bold text-white" />
+            </div>
+            <button id="simLidAddFleetBtn" type="button"
+                    class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-xs transition">
+              ＋ Cadastrar motorista e número da frota (ATIVO)
+            </button>
+            <div id="simLidFleetList" class="text-[11px] text-cyan-300 font-semibold"></div>
+          </div>
+
+          <!-- Etapa Prática 3: Verificar Cockpit, Relatório Bilíngue e Status de Frotas -->
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">3. Verificar Relatório Bilíngue (Cockpit) &amp; Frotas</h4>
+              <span id="simLidStep3Tag" class="text-[11px] font-extrabold text-amber-300">⬜ Pendente</span>
+            </div>
+            <button id="simLidCheckReportBtn" type="button"
+                    class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow transition">
+              📋 Validar Relatório Bilíngue (PT/ZH) e Status das Frotas
+            </button>
+            <pre id="simLidReportOut" class="hidden whitespace-pre-wrap font-mono text-[11px] bg-[#0B0F19] text-emerald-300 p-3 rounded-xl border border-emerald-700/60"></pre>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex justify-end">
+        <button type="button" data-go-tab="concluir" class="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow">
+          Avançar para Certificado →
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ABA: TREINAMENTO ADMIN GERAL (EXCLUSIVO ADMIN GERAL)      -->
+    <!-- ========================================================= -->
+    <div id="tab-admin" class="tab-panel hidden space-y-4">
+      <div class="bg-gradient-to-br from-purple-700 via-indigo-800 to-slate-900 text-white rounded-2xl p-5 shadow-md">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-extrabold mb-2">ACESSO TOTAL: 👑 ADMIN GERAL (ADMIN_GERAL)</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Passo a Passo do Admin Geral — Gestão de Todos os Turnos</h2>
+        <p class="text-sm text-purple-100 mt-1.5">
+          Como Admin Geral, você possui visão irrestrita para alternar e auditar os <strong>Turnos A, B, C e Geral</strong>, gerenciar lideranças, equipes, frotas e metas globais.
+        </p>
+      </div>
+
+      <!-- Passo Admin 1 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="adm-1">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-extrabold flex items-center justify-center shrink-0">1</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Alternar e Verificar Todos os Turnos (A, B, C e Geral)</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          No cabeçalho superior do app, use o <strong>Seletor Global de Turno</strong> para alternar livremente entre <strong>Turno A</strong>, <strong>Turno B</strong>, <strong>Turno C</strong> e <strong>Geral (Visão Consolidada)</strong>, auditando lotes, estoques, frotas e relatórios de todos os turnos em tempo real.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-purple-400 uppercase mb-2">🖼️ Gravura da Tela — Seletor Global de Todos os Turnos</div>
+          <div class="grid grid-cols-4 gap-1.5 text-center text-xs font-extrabold">
+            <div class="py-2 rounded-lg bg-[#131A2A] border border-sky-500/60 text-sky-300">Turno A</div>
+            <div class="py-2 rounded-lg bg-[#131A2A] border border-emerald-500/60 text-emerald-300">Turno B</div>
+            <div class="py-2 rounded-lg bg-[#131A2A] border border-amber-500/60 text-amber-300">Turno C</div>
+            <div class="py-2 rounded-lg bg-purple-950/80 border-2 border-purple-400 text-purple-200">🌐 Geral 👈</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Admin 2 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="adm-2">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-extrabold flex items-center justify-center shrink-0">2</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Cadastrar Equipe e Lideranças em Qualquer Turno</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Em <strong>"⚙️ Cadastros"</strong> → <strong>"Equipe e Acessos do Turno"</strong>, você pode cadastrar operadores, motoristas, líderes (<code>LIDER_TURNO</code>) e suportes (<code>SUPORTE_TURNO</code>) selecionando livremente <strong>Turno A</strong>, <strong>Turno B</strong> ou <strong>Turno C</strong> e filtrando a listagem por turno.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-purple-400 uppercase mb-2">🖼️ Gravura da Tela — Cadastro Multi-Turno de Lideranças &amp; Equipe</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2 text-xs">
+            <div class="grid grid-cols-3 gap-2">
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-purple-500 text-purple-300 font-bold">LIDER_TURNO ▾</div>
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-sky-500 text-sky-300 font-bold">Turno A ▾ 👈</div>
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-slate-700 font-mono">PIN: 9012</div>
+            </div>
+            <div class="py-2 rounded-xl bg-purple-600 text-center font-extrabold">＋ Cadastrar no Turno Selecionado</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Admin 3 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="adm-3">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-extrabold flex items-center justify-center shrink-0">3</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Inserir Motoristas e Frotas em Qualquer Turno</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Em <strong>"⚙️ Cadastros"</strong> → <strong>"Motoristas e Frotas do Turno"</strong>, vincule motoristas e números de frotas especificamente ao <strong>Turno A</strong>, <strong>Turno B</strong> ou <strong>Turno C</strong>.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-purple-400 uppercase mb-2">🖼️ Gravura da Tela — Vínculo de Frotas por Turno</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+            <span>🚛 FROTA 19 → <strong>Turno A</strong></span>
+            <span>🚛 FROTA 22 → <strong>Turno B</strong></span>
+            <span>🚛 FROTA 07 → <strong>Turno C</strong></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Admin 4 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="adm-4">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-extrabold flex items-center justify-center shrink-0">4</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Verificar Relatórios Consolidados e Auditoria Global</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Em <strong>"📊 Cockpit"</strong> e <strong>"🚛 Frotas"</strong>, filtre por <strong>"Todos os Turnos"</strong> ou compare individualmente A, B e C, auditando todos os lançamentos e exportando o <strong>Relatório Bilíngue (PT/ZH)</strong>.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-purple-400 uppercase mb-2">🖼️ Gravura da Tela — Visão Consolidada Todos os Turnos</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="p-2 rounded bg-[#0B0F19] border border-sky-500/40"><div class="font-bold text-sky-300">Turno A</div><div class="font-black text-white">180 plt</div></div>
+            <div class="p-2 rounded bg-[#0B0F19] border border-emerald-500/40"><div class="font-bold text-emerald-300">Turno B</div><div class="font-black text-white">195 plt</div></div>
+            <div class="p-2 rounded bg-[#0B0F19] border border-amber-500/40"><div class="font-bold text-amber-300">Turno C</div><div class="font-black text-white">162 plt</div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Admin 5 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="adm-5">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-extrabold flex items-center justify-center shrink-0">5</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Governança e Metas de Modelos</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Na aba <strong>"⚙️ Cadastros"</strong>, defina os Coordenadores/Lideranças responsáveis por cada turno e edite as metas de paletes por modelo (EQE, HA2, SA2/SA6, SC3, PBP).
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-purple-400 uppercase mb-2">🖼️ Gravura da Tela — Governança &amp; Metas</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 text-xs flex items-center justify-between">
+            <span>Modelo <strong>EQE</strong> · Meta Total: <strong>233 paletes</strong></span>
+            <span class="px-2.5 py-1 rounded bg-purple-600 font-bold">Editar Meta</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRÁTICA INTERATIVA: ADMIN GERAL -->
+      <section class="rounded-2xl bg-[#0B0F19] text-slate-100 border-2 border-purple-500 shadow-xl overflow-hidden">
+        <div class="bg-[#131A2A] border-b border-[#243049] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-black tracking-widest text-purple-400 uppercase">PRÁTICA INTERATIVA DO ADMIN GERAL</div>
+            <div class="text-xs sm:text-sm font-extrabold text-white">👑 PAINEL EXECUTIVO MULTI-TURNO (A · B · C · GERAL)</div>
+          </div>
+          <span id="simAdmBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300">Pendente (0/3 etapas)</span>
+        </div>
+
+        <div class="p-4 space-y-3.5">
+          <!-- Etapa 1: Alternar entre Turno A, B, C e Geral -->
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">1. Inspecionar Turnos A, B, C e Visão Geral</h4>
+              <span id="simAdmStep1Tag" class="text-[11px] font-extrabold text-amber-300">⬜ Pendente</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5" id="simAdmShiftBtns">
+              <button type="button" data-adm-shift="Turno A" class="adm-shift-btn py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-xs font-extrabold text-sky-300">Turno A</button>
+              <button type="button" data-adm-shift="Turno B" class="adm-shift-btn py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-xs font-extrabold text-emerald-300">Turno B</button>
+              <button type="button" data-adm-shift="Turno C" class="adm-shift-btn py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-xs font-extrabold text-amber-300">Turno C</button>
+              <button type="button" data-adm-shift="Geral" class="adm-shift-btn py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-xs font-extrabold text-purple-300">🌐 Geral</button>
+            </div>
+            <div id="simAdmShiftSummary" class="p-2.5 rounded-lg bg-[#0B0F19] border border-slate-800 text-xs text-slate-300">
+              Toque nos botões acima para auditar os indicadores de cada turno e a visão consolidada Geral.
+            </div>
+          </div>
+
+          <!-- Etapa 2: Cadastrar Líder/Membro ou Frota em qualquer turno -->
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">2. Cadastrar Liderança / Frota Escolhendo o Turno</h4>
+              <span id="simAdmStep2Tag" class="text-[11px] font-extrabold text-amber-300">⬜ Pendente</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="simAdmTargetShift" class="px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white">
+                <option value="Turno A">Turno A</option>
+                <option value="Turno B">Turno B</option>
+                <option value="Turno C">Turno C</option>
+              </select>
+              <select id="simAdmTargetRole" class="px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white">
+                <option value="LIDER_TURNO">LIDER_TURNO</option>
+                <option value="OPERADOR">OPERADOR</option>
+                <option value="FROTA">FROTA / REBOCADOR</option>
+              </select>
+              <input id="simAdmTargetVal" type="text" value="RICARDO SOUZA (PIN 7788)"
+                     class="px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white" />
+            </div>
+            <button id="simAdmAddBtn" type="button"
+                    class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs transition">
+              ＋ Registrar Cadastro no Turno Escolhido
+            </button>
+            <div id="simAdmCreatedMsg" class="text-[11px] text-purple-300 font-semibold"></div>
+          </div>
+
+          <!-- Etapa 3: Validar Relatório Consolidado Global -->
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">3. Validar Relatório Consolidado de Todos os Turnos</h4>
+              <span id="simAdmStep3Tag" class="text-[11px] font-extrabold text-amber-300">⬜ Pendente</span>
+            </div>
+            <button id="simAdmValidateBtn" type="button"
+                    class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow transition">
+              📊 Gerar Relatório Consolidado Global (Turnos A + B + C)
+            </button>
+            <pre id="simAdmReportOut" class="hidden whitespace-pre-wrap font-mono text-[11px] bg-[#0B0F19] text-emerald-300 p-3 rounded-xl border border-emerald-700/60"></pre>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex justify-end">
+        <button type="button" data-go-tab="concluir" class="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow">
+          Avançar para Certificado →
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ABA FINAL: CERTIFICADO EM IMAGEM + ENVIO DIRETO WHATSAPP  -->
+    <!-- ========================================================= -->
+    <div id="tab-concluir" class="tab-panel hidden space-y-5">
+      <div class="bg-gradient-to-br from-emerald-600 to-cyan-700 text-white rounded-2xl p-5 shadow-md">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-extrabold mb-2">CERTIFICAÇÃO OFICIAL · BYD AUTO BRASIL</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Certificado de Conclusão &amp; Compartilhamento</h2>
+        <p class="text-sm text-emerald-50 mt-1.5">
+          Confira seu <strong>Certificado Oficial em Imagem</strong> abaixo e compartilhe <strong>a foto + a descrição juntas, de uma vez só</strong>, para o grupo ou liderança do seu turno no WhatsApp.
+        </p>
+      </div>
+
+      <!-- Checklist de Requisitos -->
+      <div id="requirementsBox" class="bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-sm sm:text-base font-extrabold">Conferência para liberar seu Certificado:</h3>
+        <ul class="space-y-2 text-xs sm:text-sm" id="reqList">
+          <li id="reqName" class="flex items-center gap-2 font-semibold text-slate-600 dark:text-slate-300">
+            <span>⬜</span><span>Informar seu Nome Completo e Matrícula</span>
+          </li>
+          <li id="reqShift" class="flex items-center gap-2 font-semibold text-slate-600 dark:text-slate-300">
+            <span>⬜</span><span>Selecionar seu Turno</span>
+          </li>
+          <li id="reqRole" class="flex items-center gap-2 font-semibold text-slate-600 dark:text-slate-300">
+            <span>⬜</span><span>Selecionar sua Função</span>
+          </li>
+          <li id="reqPractice" class="flex items-center gap-2 font-semibold text-slate-600 dark:text-slate-300">
+            <span>⬜</span><span>Concluir todos os módulos e práticas da sua trilha</span>
+          </li>
+        </ul>
+
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs text-slate-500 dark:text-slate-400">Já leu todos os passos e compreendeu o sistema?</span>
+          <button id="quickCompleteAllBtn" type="button"
+                  class="px-3.5 py-2.5 rounded-xl bg-slate-800 dark:bg-slate-700 text-white text-xs font-extrabold hover:opacity-90 transition">
+            ✓ Confirmar que Entendi Tudo
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD DO CERTIFICADO EM IMAGEM + ENVIO DIRETO WHATSAPP -->
+      <section id="receiptSection" class="bg-white dark:bg-slate-900 border-2 border-emerald-500 rounded-2xl p-4 sm:p-5 shadow-md space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            🏆 Certificado Oficial de Conclusão (1200×800 px)
+          </span>
+          <span id="receiptLockBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">
+            Complete os itens acima
+          </span>
+        </div>
+
+        <!-- CANVAS DO CERTIFICADO EM ALTA RESOLUÇÃO -->
+        <div class="rounded-2xl overflow-hidden border-2 border-amber-500/50 bg-[#070D17] shadow-lg">
+          <canvas id="certificateCanvas" class="w-full h-auto block"></canvas>
+        </div>
+
+        <!-- Prévia da descrição que vai JUNTO com a foto -->
+        <div>
+          <span class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Descrição que vai junto com a foto do certificado:</span>
+          <pre id="whatsappPreview"
+               class="whitespace-pre-wrap font-mono text-xs sm:text-sm bg-slate-950 text-emerald-300 p-4 rounded-xl border border-slate-800 leading-relaxed select-all"></pre>
+          <p class="mt-1.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">Esta descrição é enviada como legenda da foto — não precisa copiar e colar separada.</p>
+        </div>
+
+        <!-- BOTÃO PRINCIPAL: COMPARTILHAR FOTO + DESCRIÇÃO JUNTAS -->
+        <div class="space-y-2.5">
+          <button id="sendWhatsappBtn" type="button"
+                  class="w-full py-4 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-98 disabled:opacity-45 disabled:cursor-not-allowed text-white font-black text-sm sm:text-base shadow-lg transition flex flex-col items-center justify-center gap-0.5">
+            <span>📲 Compartilhar Certificado + Descrição</span>
+            <span class="text-[11px] font-bold text-emerald-100">Foto e texto juntos · escolha o WhatsApp na próxima tela</span>
+          </button>
+
+          <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-3.5 py-3 text-left">
+            <p class="text-[11px] sm:text-xs font-bold text-emerald-900 dark:text-emerald-200 leading-relaxed">
+              Como funciona: toque no botão verde → escolha <strong>WhatsApp</strong> → escolha o grupo/contato → a foto do certificado já abre com a descrição como legenda → é só enviar.
+            </p>
+            <p id="shareSupportHint" class="mt-1 text-[11px] text-emerald-700 dark:text-emerald-300 leading-relaxed"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="downloadCertBtn" type="button"
+                    class="w-full py-3.5 px-4 rounded-2xl border-2 border-amber-500/60 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <span>⬇️ Baixar só a Imagem (PNG)</span>
+            </button>
+
+            <button id="copyReceiptBtn" type="button"
+                    class="w-full py-3.5 px-4 rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <span>📋 Copiar só a Descrição</span>
+            </button>
+          </div>
+        </div>
+
+        <p id="exportFeedback" class="text-center text-xs font-bold text-emerald-600 dark:text-emerald-400 hidden"></p>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 px-4 mt-6">
+    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>Treinamento Interativo BYD - Entrega de Materiais</span>
+      <a href="https://ericmiranda2016-pixel.github.io/entrega-materiais-by/" target="_blank" rel="noopener noreferrer" class="font-extrabold text-cyan-600 dark:text-cyan-400 hover:underline">
+        Abrir App Oficial →
+      </a>
+    </div>
+  </footer>
+
+  <!-- TOAST DE FEEDBACK -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-xl border border-slate-700 opacity-0 pointer-events-none transition-opacity duration-200 max-w-[92vw] text-center"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'byd_training_state_v5';
+      const THEME_KEY = 'byd_manual_theme_v1';
+
+      const defaultState = {
+        name: '',
+        matricula: '',
+        shift: '',
+        role: '',
+        started: false,
+        steps: {},
+        simOpDone: false,
+        simEstDone: false,
+        simMotDone: false,
+        simLid: { empAdded: false, fleetAdded: false, reportChecked: false },
+        simAdm: { shiftsVisited: [], created: false, reportValidated: false }
+      };
+
+      let state = { ...defaultState };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          state = {
+            ...defaultState,
+            ...saved,
+            steps: saved.steps || {},
+            simLid: { ...defaultState.simLid, ...(saved.simLid || {}) },
+            simAdm: {
+              ...defaultState.simAdm,
+              ...(saved.simAdm || {}),
+              shiftsVisited: Array.isArray(saved.simAdm?.shiftsVisited) ? saved.simAdm.shiftsVisited : []
+            }
+          };
+        }
+      } catch (_) {}
+
+      let activeTab = '';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 3500);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      // Tema Claro/Escuro
+      // Acesso ao localStorage sempre protegido: em navegadores internos
+      // (WhatsApp, modo privado, iframe com cookies bloqueados) ler ou
+      // gravar pode lançar erro — sem a proteção, esse erro derrubava o
+      // script inteiro e o treinamento não abria (botões sem resposta).
+      function storageGet(key) {
+        try { return localStorage.getItem(key); } catch (_) { return null; }
+      }
+      function storageSet(key, value) {
+        try { localStorage.setItem(key, value); } catch (_) {}
+      }
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        storageSet(THEME_KEY, dark ? 'dark' : 'light');
+      }
+      const savedTheme = storageGet(THEME_KEY);
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        applyTheme(true);
+      }
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+
+      const SHIFT_STYLES = {
+        'Turno A': {
+          btn: ['border-sky-500', 'bg-sky-50', 'dark:bg-sky-950/50', 'text-sky-800', 'dark:text-sky-200'],
+          badge: ['bg-sky-100', 'text-sky-800', 'dark:bg-sky-900/60', 'dark:text-sky-200']
+        },
+        'Turno B': {
+          btn: ['border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/50', 'text-emerald-800', 'dark:text-emerald-200'],
+          badge: ['bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-900/60', 'dark:text-emerald-200']
+        },
+        'Turno C': {
+          btn: ['border-amber-500', 'bg-amber-50', 'dark:bg-amber-950/50', 'text-amber-800', 'dark:text-amber-200'],
+          badge: ['bg-amber-100', 'text-amber-800', 'dark:bg-amber-900/60', 'dark:text-amber-200']
+        },
+        'Geral / Todos os Turnos': {
+          btn: ['border-purple-500', 'bg-purple-50', 'dark:bg-purple-950/50', 'text-purple-800', 'dark:text-purple-200'],
+          badge: ['bg-purple-100', 'text-purple-800', 'dark:bg-purple-900/60', 'dark:text-purple-200']
+        }
+      };
+
+      function allowedTabsForRole(role) {
+        if (role === 'Operador Logístico') return ['instalar', 'operador', 'estoque', 'concluir'];
+        if (role === 'Estoquista') return ['instalar', 'estoque', 'concluir'];
+        if (role === 'Motorista') return ['instalar', 'motorista', 'concluir'];
+        if (role === 'Liderança do Turno') return ['instalar', 'lider', 'concluir'];
+        if (role === 'Admin Geral') return ['instalar', 'admin', 'concluir'];
+        return [];
+      }
+
+      function getRoleStepsIds(role) {
+        const base = ['inst-1', 'inst-2', 'inst-3'];
+        if (role === 'Operador Logístico') {
+          return [...base, 'op-etapa-1', 'op-etapa-2', 'op-etapa-3', 'op-etapa-4', 'op-etapa-5', 'est-1', 'est-2'];
+        }
+        if (role === 'Estoquista') {
+          return [...base, 'est-1', 'est-2'];
+        }
+        if (role === 'Motorista') {
+          return [...base, 'mot-1', 'mot-2'];
+        }
+        if (role === 'Liderança do Turno') {
+          return [...base, 'lid-1', 'lid-2', 'lid-3', 'lid-4', 'lid-5'];
+        }
+        if (role === 'Admin Geral') {
+          return [...base, 'adm-1', 'adm-2', 'adm-3', 'adm-4', 'adm-5'];
+        }
+        return [];
+      }
+
+      function isLidSimDone() {
+        return state.simLid.empAdded && state.simLid.fleetAdded && state.simLid.reportChecked;
+      }
+
+      function isAdmSimDone() {
+        return state.simAdm.shiftsVisited.length >= 2 && state.simAdm.created && state.simAdm.reportValidated;
+      }
+
+      function computeProgress() {
+        if (!state.role) return { pct: 0, doneSteps: 0, totalSteps: 0, simDone: false };
+        const requiredSteps = getRoleStepsIds(state.role);
+        let simUnitsTotal = 1;
+        let simUnitsDone = 0;
+
+        if (state.role === 'Operador Logístico') {
+          simUnitsTotal = 2;
+          simUnitsDone = (state.simOpDone ? 1 : 0) + (state.simEstDone ? 1 : 0);
+        } else if (state.role === 'Estoquista') {
+          simUnitsDone = state.simEstDone ? 1 : 0;
+        } else if (state.role === 'Motorista') {
+          simUnitsDone = state.simMotDone ? 1 : 0;
+        } else if (state.role === 'Liderança do Turno') {
+          simUnitsDone = isLidSimDone() ? 1 : 0;
+        } else if (state.role === 'Admin Geral') {
+          simUnitsDone = isAdmSimDone() ? 1 : 0;
+        }
+
+        const totalUnits = requiredSteps.length + simUnitsTotal;
+        const doneSteps = requiredSteps.filter((id) => Boolean(state.steps[id])).length;
+        const pct = totalUnits > 0 ? Math.min(100, Math.round(((doneSteps + simUnitsDone) / totalUnits) * 100)) : 0;
+        return { pct, doneSteps, totalSteps: requiredSteps.length, simDone: simUnitsDone === simUnitsTotal };
+      }
+
+      function formattedNow() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} às ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function buildWhatsappMessage() {
+        const nameClean = state.name.trim() || '[Nome Completo]';
+        const matClean = state.matricula.trim() || '[Matrícula]';
+        const shiftClean = state.shift || '[Turno]';
+        const roleClean = state.role || 'Não informado';
+        return [
+          '🏆 *CERTIFICADO DE CONCLUSÃO — TREINAMENTO INTERATIVO BYD*',
+          '📦 *Programa:* Entrega de Materiais',
+          '',
+          `👤 *Colaborador:* ${nameClean}`,
+          `🪪 *Matrícula:* ${matClean}`,
+          `🕒 *Turno:* ${shiftClean}`,
+          `💼 *Função:* ${roleClean}`,
+          '✅ *Status:* Treinamento Teórico e Prático Concluído (100%)',
+          `📅 *Data:* ${formattedNow()}`,
+          '',
+          '🙏 _Concluiu com êxito o Treinamento Interativo do Sistema BYD — Entrega de Materiais. Agradecemos sua dedicação e comprometimento com a excelência operacional._'
+        ].join('\n');
+      }
+
+      // =========================================================
+      // GERADOR DO CERTIFICADO EM IMAGEM (1200x800 px)
+      // =========================================================
+      function renderCertificateCanvas() {
+        const canvas = document.getElementById('certificateCanvas');
+        if (!canvas) return;
+        const W = 1200;
+        const H = 800;
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Fundo executivo escuro com gradiente
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#050A14');
+        bg.addColorStop(0.5, '#0C182D');
+        bg.addColorStop(1, '#06131F');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Brilhos radiais sutis
+        ctx.save();
+        ctx.fillStyle = 'rgba(6, 182, 212, 0.08)';
+        ctx.beginPath();
+        ctx.arc(W - 110, 110, 270, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.06)';
+        ctx.beginPath();
+        ctx.arc(130, H - 100, 250, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Borda dupla dourada e azul ciano
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(28, 28, W - 56, H - 56);
+
+        ctx.strokeStyle = '#06B6D4';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(44, 44, W - 88, H - 88);
+
+        // Cabeçalho institucional (SOMENTE Entrega de Materiais)
+        ctx.fillStyle = '#38BDF8';
+        ctx.font = '900 22px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('BYD AUTO BRASIL  ·  ENTREGA DE MATERIAIS', W / 2, 108);
+
+        // Título Principal
+        ctx.fillStyle = '#FBBF24';
+        ctx.font = '900 40px Inter, sans-serif';
+        ctx.fillText('CERTIFICADO DE CONCLUSÃO', W / 2, 172);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '600 21px Inter, sans-serif';
+        ctx.fillText('Certificamos oficialmente que o colaborador(a)', W / 2, 232);
+
+        // Nome Completo
+        const displayName = (state.name.trim() || 'NOME DO COLABORADOR').toUpperCase();
+        ctx.fillStyle = '#FFFFFF';
+        let nameFontSize = 48;
+        if (displayName.length > 26) nameFontSize = 40;
+        if (displayName.length > 34) nameFontSize = 32;
+        ctx.font = `900 ${nameFontSize}px Inter, sans-serif`;
+        ctx.fillText(displayName, W / 2, 304);
+
+        // Linha dourada decorativa
+        const lineGrad = ctx.createLinearGradient(220, 0, W - 220, 0);
+        lineGrad.addColorStop(0, 'rgba(245, 158, 11, 0)');
+        lineGrad.addColorStop(0.5, '#F59E0B');
+        lineGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.strokeStyle = lineGrad;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(210, 326);
+        ctx.lineTo(W - 210, 326);
+        ctx.stroke();
+
+        // Bloco de identificação (Matrícula | Turno | Função)
+        const matText = state.matricula.trim() || '---';
+        const shiftText = state.shift || '---';
+        const roleText = state.role || '---';
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(120, 356, W - 240, 100, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        const cols = [
+          { label: 'MATRÍCULA', val: matText, x: 270, color: '#38BDF8' },
+          { label: 'TURNO', val: shiftText, x: W / 2, color: '#34D399' },
+          { label: 'FUNÇÃO CAPACITADA', val: roleText.toUpperCase(), x: W - 270, color: '#FBBF24' }
+        ];
+        cols.forEach((col) => {
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '800 14px Inter, sans-serif';
+          ctx.fillText(col.label, col.x, 390);
+
+          ctx.fillStyle = col.color;
+          ctx.font = col.val.length > 18 ? '900 19px Inter, sans-serif' : '900 24px Inter, sans-serif';
+          ctx.fillText(col.val, col.x, 428);
+        });
+
+        // Texto oficial de conclusão e agradecimento (SOMENTE Entrega de Materiais)
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '600 21px Inter, sans-serif';
+        ctx.fillText(
+          'Concluiu com êxito o Treinamento Interativo do Sistema BYD — Entrega de Materiais',
+          W / 2,
+          514
+        );
+
+        ctx.fillStyle = '#34D399';
+        ctx.font = '700 20px Inter, sans-serif';
+        ctx.fillText(
+          'Agradecemos sua dedicação e comprometimento com a excelência operacional.',
+          W / 2,
+          566
+        );
+
+        // Rodapé do Certificado
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(110, 646);
+        ctx.lineTo(W - 110, 646);
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '700 17px Inter, sans-serif';
+        ctx.fillText(`Emitido em: ${formattedNow()}`, 110, 690);
+        ctx.fillStyle = '#64748B';
+        ctx.font = '600 14px Inter, sans-serif';
+        ctx.fillText('Certificação Digital · Entrega de Materiais · BYD Auto Brasil', 110, 718);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#10B981';
+        ctx.font = '900 20px Inter, sans-serif';
+        ctx.fillText('✔ TREINAMENTO PRÁTICO CONCLUÍDO', W - 110, 690);
+        ctx.fillStyle = '#FBBF24';
+        ctx.font = '800 15px Inter, sans-serif';
+        ctx.fillText('100% APTO PARA OPERAÇÃO', W - 110, 718);
+      }
+
+      function getCertificateBlob() {
+        return new Promise((resolve) => {
+          const canvas = document.getElementById('certificateCanvas');
+          canvas.toBlob((blob) => resolve(blob), 'image/png');
+        });
+      }
+
+      function isFormComplete() {
+        return state.name.trim().length >= 3 &&
+          state.matricula.trim().length >= 2 &&
+          Boolean(state.role) &&
+          Boolean(state.shift);
+      }
+
+      function isTrainingUnlocked() {
+        return isFormComplete() && Boolean(state.started);
+      }
+
+      function refreshUI() {
+        const nameInput = document.getElementById('collabName');
+        if (nameInput.value !== state.name) nameInput.value = state.name;
+        const matInput = document.getElementById('collabMatricula');
+        if (matInput.value !== state.matricula) matInput.value = state.matricula;
+
+        // Mostra opção "Geral / Todos os Turnos" somente se Admin Geral estiver selecionado
+        const shiftBtnGeral = document.getElementById('shiftBtnGeral');
+        const shiftGrid = document.getElementById('shiftSelector');
+        if (state.role === 'Admin Geral') {
+          shiftBtnGeral.classList.remove('hidden');
+          shiftGrid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2';
+        } else {
+          shiftBtnGeral.classList.add('hidden');
+          shiftGrid.className = 'grid grid-cols-3 gap-2';
+          if (state.shift === 'Geral / Todos os Turnos') {
+            state.shift = '';
+          }
+        }
+
+        // Botões de Turno
+        document.querySelectorAll('.shift-btn').forEach((btn) => {
+          const s = btn.dataset.shift;
+          const selected = state.shift === s;
+          const isGeralHidden = btn.id === 'shiftBtnGeral' && state.role !== 'Admin Geral';
+          btn.className = `shift-btn ${isGeralHidden ? 'hidden' : ''} py-3 px-2 rounded-xl border-2 font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition active:scale-95`;
+          if (selected && SHIFT_STYLES[s]) {
+            btn.classList.add(...SHIFT_STYLES[s].btn);
+          } else {
+            btn.classList.add('border-slate-200', 'dark:border-slate-700', 'bg-slate-50', 'dark:bg-slate-800/80');
+          }
+        });
+
+        // Badge do turno no cabeçalho
+        const headerBadge = document.getElementById('headerShiftBadge');
+        if (state.shift && SHIFT_STYLES[state.shift]) {
+          headerBadge.textContent = state.shift;
+          headerBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-extrabold';
+          headerBadge.classList.add(...SHIFT_STYLES[state.shift].badge);
+          headerBadge.classList.remove('hidden');
+        } else {
+          headerBadge.classList.add('hidden');
+        }
+
+        // Botões de Função (5 perfis)
+        document.querySelectorAll('.role-btn').forEach((btn) => {
+          const selected = state.role === btn.dataset.role;
+          btn.classList.toggle('border-cyan-500', selected);
+          btn.classList.toggle('bg-cyan-50', selected);
+          btn.classList.toggle('dark:bg-cyan-950/50', selected);
+          btn.classList.toggle('text-cyan-800', selected);
+          btn.classList.toggle('dark:text-cyan-200', selected);
+          btn.classList.toggle('border-slate-200', !selected);
+          btn.classList.toggle('dark:border-slate-700', !selected);
+        });
+
+        const hasName = state.name.trim().length >= 3;
+        const hasMat = state.matricula.trim().length >= 2;
+        const hasRole = Boolean(state.role);
+        const hasShift = Boolean(state.shift);
+        const unlocked = isTrainingUnlocked();
+
+        const idPill = document.getElementById('idStatusPill');
+        const changeBtn = document.getElementById('changeTrackBtn');
+        const formBody = document.getElementById('registrationFormBody');
+
+        if (unlocked) {
+          idPill.textContent = `✓ ${state.role} · ${state.shift}`;
+          idPill.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300';
+          changeBtn.classList.remove('hidden');
+          formBody.classList.add('hidden');
+        } else {
+          idPill.textContent = isFormComplete() ? 'Pronto para iniciar' : 'Preencha seus dados';
+          idPill.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300';
+          changeBtn.classList.add('hidden');
+          formBody.classList.remove('hidden');
+        }
+
+        const lockedBox = document.getElementById('lockedWelcomeBox');
+        const navWrap = document.getElementById('navTabsWrap');
+        const progWrap = document.getElementById('progressBarWrap');
+
+        if (!unlocked) {
+          lockedBox.classList.remove('hidden');
+          navWrap.classList.add('hidden');
+          progWrap.classList.add('hidden');
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+
+          const missing = [];
+          if (!hasName) missing.push('Nome Completo');
+          if (!hasMat) missing.push('Matrícula');
+          if (!hasRole) missing.push('Função');
+          if (!hasShift) missing.push('Turno');
+          document.getElementById('missingFieldsHint').textContent = missing.length
+            ? `Falta preencher: ${missing.join(', ')}`
+            : 'Tudo preenchido! Toque no botão "🚀 Iniciar Meu Treinamento Exclusivo" acima.';
+          return;
+        }
+
+        // Trilha exclusiva iniciada!
+        lockedBox.classList.add('hidden');
+        navWrap.classList.remove('hidden');
+        progWrap.classList.remove('hidden');
+
+        const allowed = allowedTabsForRole(state.role);
+
+        // Rótulos numerados exclusivos de cada trilha
+        if (state.role === 'Operador Logístico') {
+          document.getElementById('tabLabelInstalar').textContent = '0. Instalar App & Acesso';
+          document.getElementById('tabLabelOperador').textContent = '1. Operação';
+          document.getElementById('tabLabelEstoque').textContent = '2. Estoquista';
+          document.getElementById('tabLabelConcluir').textContent = '3. Certificado';
+          document.getElementById('estHeaderTag').textContent = 'MÓDULO 2 DE 2 · ABA DO APP: 📥 ESTOQUE';
+        } else if (state.role === 'Estoquista') {
+          document.getElementById('tabLabelInstalar').textContent = '0. Instalar App & Acesso';
+          document.getElementById('tabLabelEstoque').textContent = '1. Estoquista';
+          document.getElementById('tabLabelConcluir').textContent = '2. Certificado';
+          document.getElementById('estHeaderTag').textContent = 'MÓDULO ÚNICO · ABA DO APP: 📥 ESTOQUE';
+        } else if (state.role === 'Motorista') {
+          document.getElementById('tabLabelInstalar').textContent = '0. Instalar App & Acesso';
+          document.getElementById('tabLabelMotorista').textContent = '1. Motorista';
+          document.getElementById('tabLabelConcluir').textContent = '2. Certificado';
+        } else if (state.role === 'Liderança do Turno') {
+          document.getElementById('tabLabelInstalar').textContent = '0. Instalar App & Acesso';
+          document.getElementById('tabLabelLider').textContent = '1. Liderança do Turno';
+          document.getElementById('tabLabelConcluir').textContent = '2. Certificado';
+        } else if (state.role === 'Admin Geral') {
+          document.getElementById('tabLabelInstalar').textContent = '0. Instalar App & Acesso';
+          document.getElementById('tabLabelAdmin').textContent = '1. Admin Geral';
+          document.getElementById('tabLabelConcluir').textContent = '2. Certificado';
+        }
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.classList.toggle('hidden', !allowed.includes(btn.dataset.tab));
+        });
+
+        if (!allowed.includes(activeTab)) {
+          selectTab(allowed[0]);
+        } else {
+          selectTab(activeTab);
+        }
+
+        document.querySelectorAll('[data-step-id]').forEach((card) => {
+          const id = card.dataset.stepId;
+          const done = Boolean(state.steps[id]);
+          const cb = card.querySelector('.step-check');
+          if (cb) cb.checked = done;
+          card.classList.toggle('step-done', done);
+        });
+
+        const prog = computeProgress();
+        document.getElementById('globalProgressPct').textContent = `${prog.pct}% concluído`;
+        document.getElementById('globalProgressBar').style.width = `${prog.pct}%`;
+        document.getElementById('globalProgressLabel').textContent = `Trilha: ${state.role}`;
+
+        const practiceDone = prog.pct === 100;
+        const setReq = (elId, ok, text) => {
+          const li = document.getElementById(elId);
+          li.innerHTML = `<span>${ok ? '✅' : '⬜'}</span><span>${text}</span>`;
+          li.classList.toggle('text-emerald-600', ok);
+          li.classList.toggle('dark:text-emerald-400', ok);
+        };
+        setReq('reqName', hasName && hasMat, `Colaborador: ${state.name.trim()} (Mat. ${state.matricula.trim()})`);
+        setReq('reqShift', hasShift, `Turno: ${state.shift}`);
+        setReq('reqRole', hasRole, `Função: ${state.role}`);
+        setReq('reqPractice', practiceDone, 'Concluir todos os módulos e práticas da sua trilha');
+
+        const readyToExport = unlocked && practiceDone;
+        const lockBadge = document.getElementById('receiptLockBadge');
+        const sendBtn = document.getElementById('sendWhatsappBtn');
+
+        if (readyToExport) {
+          lockBadge.textContent = '✅ Certificado Liberado!';
+          lockBadge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300';
+          sendBtn.disabled = false;
+          sendBtn.classList.add('pulse-cta');
+        } else {
+          lockBadge.textContent = 'Complete os itens acima';
+          lockBadge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300';
+          sendBtn.disabled = true;
+          sendBtn.classList.remove('pulse-cta');
+        }
+
+        renderCertificateCanvas();
+        document.getElementById('whatsappPreview').textContent = buildWhatsappMessage();
+      }
+
+      function selectTab(tabName) {
+        const allowed = allowedTabsForRole(state.role);
+        if (allowed.length && !allowed.includes(tabName)) {
+          tabName = allowed[0];
+        }
+        activeTab = tabName;
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const selected = btn.dataset.tab === tabName;
+          btn.classList.toggle('bg-cyan-600', selected);
+          btn.classList.toggle('text-white', selected);
+          btn.classList.toggle('border-cyan-600', selected);
+          btn.classList.toggle('shadow-sm', selected);
+
+          btn.classList.toggle('bg-slate-50', !selected);
+          btn.classList.toggle('dark:bg-slate-800', !selected);
+          btn.classList.toggle('text-slate-700', !selected);
+          btn.classList.toggle('dark:text-slate-200', !selected);
+          btn.classList.toggle('border-slate-200', !selected);
+          btn.classList.toggle('dark:border-slate-700', !selected);
+        });
+
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+        });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => selectTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('[data-go-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectTab(btn.dataset.goTab);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Botão ao final do Passo 0 ("Entendi como instalar e entrar -> Ir para o Treinamento Prático")
+      document.getElementById('finishInstallStepBtn').addEventListener('click', () => {
+        ['inst-1', 'inst-2', 'inst-3'].forEach((id) => {
+          state.steps[id] = true;
+        });
+        saveState();
+        const allowed = allowedTabsForRole(state.role);
+        const nextTab = allowed[1] || 'concluir';
+        refreshUI();
+        selectTab(nextTab);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('✅ Passo 0 concluído! Iniciando treinamento prático...');
+      });
+
+      // Eventos do Cadastro Inicial
+      document.getElementById('collabName').addEventListener('input', (e) => {
+        state.name = e.target.value;
+        saveState();
+        refreshUI();
+      });
+
+      document.getElementById('collabMatricula').addEventListener('input', (e) => {
+        state.matricula = e.target.value;
+        saveState();
+        refreshUI();
+      });
+
+      document.querySelectorAll('.role-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.role = btn.dataset.role;
+          saveState();
+          refreshUI();
+        });
+      });
+
+      document.querySelectorAll('.shift-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.shift = btn.dataset.shift;
+          saveState();
+          refreshUI();
+        });
+      });
+
+      document.getElementById('startTrainingBtn').addEventListener('click', () => {
+        if (state.name.trim().length < 3) {
+          showToast('Digite seu Nome Completo.');
+          document.getElementById('collabName').focus();
+          return;
+        }
+        if (state.matricula.trim().length < 2) {
+          showToast('Digite sua Matrícula.');
+          document.getElementById('collabMatricula').focus();
+          return;
+        }
+        if (!state.role) {
+          showToast('Selecione sua Função.');
+          return;
+        }
+        if (!state.shift) {
+          showToast('Selecione o seu Turno.');
+          return;
+        }
+
+        state.started = true;
+        saveState();
+        activeTab = 'instalar';
+        refreshUI();
+        selectTab('instalar');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(`🚀 Trilha exclusiva de ${state.role} iniciada!`);
+      });
+
+      document.getElementById('changeTrackBtn').addEventListener('click', () => {
+        state.started = false;
+        saveState();
+        refreshUI();
+      });
+
+      document.addEventListener('change', (e) => {
+        if (!e.target.classList.contains('step-check')) return;
+        const card = e.target.closest('[data-step-id]');
+        if (!card) return;
+        state.steps[card.dataset.stepId] = e.target.checked;
+        saveState();
+        refreshUI();
+      });
+
+      // =========================================================
+      // PRÁTICA 1: OPERADOR LOGÍSTICO
+      // =========================================================
+      const SIM_CATALOG = {
+        EQE: {
+          total: 233,
+          components: [
+            { name: 'Aramados baixos', meta: 60, sent: 40 },
+            { name: 'Aramados altos', meta: 38, sent: 20 },
+            { name: 'Caixarias', meta: 135, sent: 90 }
+          ]
+        },
+        HA2: {
+          total: 240,
+          components: [
+            { name: 'Aramados baixos', meta: 60, sent: 30 },
+            { name: 'Aramados altos', meta: 60, sent: 45 },
+            { name: 'Escapamentos', meta: 120, sent: 80 }
+          ]
+        }
+      };
+
+      const simOp = {
+        lotName: 'EQE 345',
+        model: 'EQE',
+        selectedComp: 'Aramados baixos',
+        qty: 0,
+        cart: [],
+        photoAttached: false,
+        saved: false
+      };
+
+      function simOpStagedQty(lotName, model, compName) {
+        return simOp.cart.reduce((sum, item) =>
+          (item.lot === lotName && item.model === model && item.comp === compName) ? sum + item.qty : sum, 0);
+      }
+
+      function simOpSaldo(comp) {
+        return Math.max(0, comp.meta - comp.sent - simOpStagedQty(simOp.lotName, simOp.model, comp.name));
+      }
+
+      function renderSimOp() {
+        const def = SIM_CATALOG[simOp.model] || SIM_CATALOG.EQE;
+        document.getElementById('simOpShiftTag').textContent = state.shift || 'Turno B';
+
+        document.getElementById('simOpMetaBadges').innerHTML = `
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-cyan-300">MODELO ${simOp.model}</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">META TOTAL ${def.total} paletes</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">COMPONENTES ${def.components.length}</span>`;
+
+        const grid = document.getElementById('simOpComponentGrid');
+        grid.innerHTML = def.components.map((c) => {
+          const saldo = simOpSaldo(c);
+          const selected = c.name === simOp.selectedComp;
+          return `<button type="button" data-sim-comp="${c.name}" ${saldo <= 0 ? 'disabled' : ''}
+            class="p-2.5 rounded-xl border text-left transition ${selected ? 'bg-cyan-950/70 border-cyan-400 text-white' : 'bg-[#0B0F19] border-slate-700 text-slate-200'} disabled:opacity-40">
+            <div class="text-xs font-extrabold">${c.name}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">META ${c.meta} · ENVIADO ${c.sent} · SALDO ${saldo}</div>
+          </button>`;
+        }).join('');
+
+        const activeComp = def.components.find((c) => c.name === simOp.selectedComp) || def.components[0];
+        const saldo = activeComp ? simOpSaldo(activeComp) : 0;
+        document.getElementById('simOpCompMetaLabel').textContent = activeComp
+          ? `META ${activeComp.meta} · SALDO ${saldo}`
+          : 'SELECIONE O MATERIAL';
+        document.getElementById('simOpCompleteSaldoBtn').textContent = `✓ COMPLETAR SALDO (${saldo})`;
+        document.getElementById('simOpQtyInput').value = String(simOp.qty);
+        document.getElementById('simOpAddBtn').disabled = !activeComp || simOp.qty <= 0 || simOp.qty > saldo;
+
+        const totalPaletes = simOp.cart.reduce((s, i) => s + i.qty, 0);
+        document.getElementById('simOpTripSummary').textContent = `${simOp.cart.length} ${simOp.cart.length === 1 ? 'item' : 'itens'} | ${totalPaletes} paletes`;
+
+        const cartBox = document.getElementById('simOpCartBox');
+        if (!simOp.cart.length) {
+          cartBox.innerHTML = '<div class="p-2.5 rounded-lg bg-[#0B0F19] border border-slate-800">Adicione um ou mais materiais para montar a carga.</div>';
+        } else {
+          cartBox.innerHTML = simOp.cart.map((item, idx) => `
+            <div class="p-2.5 rounded-lg bg-[#0B0F19] border border-slate-700 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-slate-100">${item.lot} · ${item.comp}</div>
+                <div class="text-[11px] text-slate-400">${item.model} · ${item.qty} paletes</div>
+              </div>
+              <button type="button" data-sim-rm="${idx}" class="px-2.5 py-1 rounded-lg bg-rose-950 border border-rose-700 text-rose-300 text-[11px] font-bold">
+                Remover
+              </button>
+            </div>`).join('');
+        }
+
+        const driver = document.getElementById('simOpDriverSelect').value;
+        const fleet = document.getElementById('simOpFleetSelect').value;
+        const inst = document.getElementById('simOpInstruction');
+        if (!simOp.cart.length && simOp.qty <= 0) {
+          inst.textContent = '👉 Etapa 2 e 3: Escolha o Material, defina a Quantidade de Paletes e clique em "＋ Adicionar Material à Carga".';
+        } else if (!simOp.cart.length && simOp.qty > 0) {
+          inst.textContent = '👉 Etapa 3: Agora toque no botão azul "＋ Adicionar Material à Carga".';
+        } else if (!driver || !fleet) {
+          inst.textContent = '👉 Etapa 5: Selecione o Motorista e a Frota / Rebocador.';
+        } else if (!simOp.saved) {
+          inst.textContent = '👉 Etapa 5: Toque no botão verde "✓ Gravar Viagem" para avançar ao módulo Estoquista!';
+        } else {
+          inst.textContent = '🎉 Módulo de Operação concluído!';
+        }
+
+        if (state.simOpDone) {
+          const badge = document.getElementById('simOpBadge');
+          badge.textContent = '✅ Prática Concluída';
+          badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300';
+        }
+      }
+
+      document.getElementById('simOpLotSelect').addEventListener('change', (e) => {
+        const [lotName, model] = e.target.value.split('|');
+        simOp.lotName = lotName;
+        simOp.model = model;
+        simOp.selectedComp = SIM_CATALOG[model].components[0].name;
+        simOp.qty = 0;
+        renderSimOp();
+      });
+
+      document.getElementById('simOpNewLotBtn').addEventListener('click', () => {
+        const select = document.getElementById('simOpLotSelect');
+        if (![...select.options].some((o) => o.value === 'SC3 510|EQE')) {
+          select.add(new Option('SC3 510  ·  EQE · Novo Lote', 'SC3 510|EQE'));
+        }
+        select.value = 'SC3 510|EQE';
+        simOp.lotName = 'SC3 510';
+        simOp.model = 'EQE';
+        simOp.selectedComp = 'Aramados baixos';
+        simOp.qty = 0;
+        showToast('⚡ Novo Lote SC3 510 criado e selecionado!');
+        renderSimOp();
+      });
+
+      document.getElementById('simOpComponentGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sim-comp]');
+        if (!btn) return;
+        simOp.selectedComp = btn.dataset.simComp;
+        simOp.qty = 0;
+        renderSimOp();
+      });
+
+      document.querySelectorAll('.sim-op-qty').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const def = SIM_CATALOG[simOp.model];
+          const comp = def.components.find((c) => c.name === simOp.selectedComp);
+          const max = comp ? simOpSaldo(comp) : 0;
+          simOp.qty = Math.min(max, Math.max(0, simOp.qty + Number(btn.dataset.simStep)));
+          renderSimOp();
+        });
+      });
+
+      document.getElementById('simOpQtyInput').addEventListener('input', (e) => {
+        const def = SIM_CATALOG[simOp.model];
+        const comp = def.components.find((c) => c.name === simOp.selectedComp);
+        const max = comp ? simOpSaldo(comp) : 0;
+        simOp.qty = Math.min(max, Math.max(0, Math.floor(Number(e.target.value) || 0)));
+        renderSimOp();
+      });
+
+      document.getElementById('simOpCompleteSaldoBtn').addEventListener('click', () => {
+        const def = SIM_CATALOG[simOp.model];
+        const comp = def.components.find((c) => c.name === simOp.selectedComp);
+        simOp.qty = comp ? simOpSaldo(comp) : 0;
+        renderSimOp();
+      });
+
+      document.getElementById('simOpAddBtn').addEventListener('click', () => {
+        const def = SIM_CATALOG[simOp.model];
+        const comp = def.components.find((c) => c.name === simOp.selectedComp);
+        if (!comp || simOp.qty <= 0 || simOp.qty > simOpSaldo(comp)) return;
+        simOp.cart.push({ lot: simOp.lotName, model: simOp.model, comp: comp.name, qty: simOp.qty });
+        simOp.qty = 0;
+        showToast('Material adicionado à carga!');
+        renderSimOp();
+      });
+
+      document.getElementById('simOpCartBox').addEventListener('click', (e) => {
+        const rm = e.target.closest('[data-sim-rm]');
+        if (!rm) return;
+        simOp.cart.splice(Number(rm.dataset.simRm), 1);
+        renderSimOp();
+      });
+
+      document.getElementById('simOpDriverSelect').addEventListener('change', renderSimOp);
+      document.getElementById('simOpFleetSelect').addEventListener('change', renderSimOp);
+
+      document.getElementById('simOpPhotoBtn').addEventListener('click', () => {
+        simOp.photoAttached = !simOp.photoAttached;
+        document.getElementById('simOpPhotoStatus').textContent = simOp.photoAttached
+          ? '✓ Evidência anexada (960 px)'
+          : 'Nenhuma foto';
+        showToast(simOp.photoAttached ? '📷 Foto de evidência anexada!' : 'Foto removida.');
+      });
+
+      function buildSimOpReportText() {
+        const driver = document.getElementById('simOpDriverSelect').value || 'ANGELO';
+        const fleetRaw = document.getElementById('simOpFleetSelect').value || 'FROTA 19';
+        const fleetNum = (fleetRaw.match(/\d+/) || [fleetRaw])[0];
+        const items = simOp.cart.length ? simOp.cart : [{ lot: simOp.lotName, model: simOp.model, comp: simOp.selectedComp, qty: 10 }];
+        const total = items.reduce((s, i) => s + i.qty, 0);
+        const uniqueLots = [...new Set(items.map((i) => `${i.lot} (${i.model})`))];
+        const lotLines = uniqueLots.length <= 1
+          ? [`🏷️ Lote: ${uniqueLots[0]}`]
+          : ['🏷️ Lotes:', ...uniqueLots.map((l, idx) => `${idx + 1}. ${l}`)];
+        const matLines = items.map((i) => `- ${i.lot} — ${i.comp} (${i.qty} ${i.qty === 1 ? 'palete' : 'paletes'})`);
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return [
+          '📦 RELATÓRIO DE TRANSPORTE DE MATERIAL',
+          '',
+          ...lotLines,
+          `👤 Motorista: ${driver}`,
+          `🚛 Frota: ${fleetNum}`,
+          '📋 Materiais da Carga:',
+          ...matLines,
+          `📦 Total Geral: ${total} ${total === 1 ? 'palete' : 'paletes'}`,
+          `🕗 Horário: ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`,
+          `📅 Data: ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`
+        ].join('\n');
+      }
+
+      document.getElementById('simOpSaveBtn').addEventListener('click', () => {
+        const driver = document.getElementById('simOpDriverSelect').value;
+        const fleet = document.getElementById('simOpFleetSelect').value;
+        if (!simOp.cart.length) {
+          showToast('Adicione pelo menos 1 material à carga antes de gravar!');
+          return;
+        }
+        if (!driver || !fleet) {
+          showToast('Selecione o Motorista e a Frota / Rebocador!');
+          return;
+        }
+        simOp.saved = true;
+        state.simOpDone = true;
+        ['op-etapa-1', 'op-etapa-2', 'op-etapa-3', 'op-etapa-4', 'op-etapa-5'].forEach((id) => {
+          state.steps[id] = true;
+        });
+        saveState();
+        document.getElementById('simOpReportPreview').textContent = buildSimOpReportText();
+        document.getElementById('simOpReportPreviewWrap').classList.remove('hidden');
+        renderSimOp();
+        refreshUI();
+        showToast('⚡ Módulo Operação concluído! Avançando para Estoquista...');
+        setTimeout(() => {
+          selectTab('estoque');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 1200);
+      });
+
+      document.getElementById('simOpWaBtn').addEventListener('click', () => {
+        if (!simOp.saved) {
+          showToast('Toque primeiro em "✓ Gravar Viagem" antes de abrir o WhatsApp!');
+          return;
+        }
+        document.getElementById('simOpReportPreview').textContent = buildSimOpReportText();
+        document.getElementById('simOpReportPreviewWrap').classList.remove('hidden');
+        showToast('📲 Relatório formatado pronto!');
+      });
+
+      // =========================================================
+      // PRÁTICA 2: ESTOQUISTA
+      // =========================================================
+      const simStockRows = [
+        { lot: 'EQE 345', comp: 'Aramados baixos', ent: 50, env: 40 },
+        { lot: 'EQE 345', comp: 'Aramados altos', ent: 25, env: 20 },
+        { lot: 'EQE 345', comp: 'Caixarias', ent: 20, env: 30 }
+      ];
+
+      function renderSimEstoque() {
+        const table = document.getElementById('simEstTable');
+        table.innerHTML = `
+          <div class="grid grid-cols-4 font-bold text-slate-400 border-b border-slate-800 pb-1.5">
+            <span>Lote / Material</span><span class="text-center">Entrado</span><span class="text-center">Enviado</span><span class="text-right">Em Estoque</span>
+          </div>` +
+          simStockRows.map((r) => {
+            const bal = r.ent - r.env;
+            const neg = bal < 0;
+            return `<div class="grid grid-cols-4 items-center py-2 px-2 rounded-lg ${neg ? 'bg-amber-950/50 border border-amber-600/50' : 'bg-[#0B0F19]'}">
+              <div>
+                <div class="font-bold text-slate-100">${r.comp}</div>
+                <div class="text-[10px] text-slate-400">${r.lot}</div>
+              </div>
+              <span class="text-center font-bold text-emerald-400">${r.ent}</span>
+              <span class="text-center font-bold text-cyan-400">${r.env}</span>
+              <span class="text-right font-extrabold ${neg ? 'text-rose-400' : 'text-emerald-300'}">${neg ? '⚠️ ' + bal : '+' + bal}</span>
+            </div>`;
+          }).join('');
+
+        if (state.simEstDone) {
+          const badge = document.getElementById('simEstBadge');
+          badge.textContent = '✅ Prática Concluída';
+          badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300';
+        }
+      }
+
+      document.getElementById('simEstBtn').addEventListener('click', () => {
+        const comp = document.getElementById('simEstCompSelect').value;
+        const qty = Math.max(1, Math.floor(Number(document.getElementById('simEstQtyInput').value) || 0));
+        const row = simStockRows.find((r) => r.comp === comp);
+        if (row) row.ent += qty;
+        state.simEstDone = true;
+        ['est-1', 'est-2'].forEach((id) => {
+          state.steps[id] = true;
+        });
+        saveState();
+        renderSimEstoque();
+        refreshUI();
+        showToast('🎉 Prática concluída! Gerando seu Certificado...');
+        setTimeout(() => {
+          selectTab('concluir');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 1100);
+      });
+
+      // =========================================================
+      // PRÁTICA 3: MOTORISTA
+      // =========================================================
+      const motStatus = document.getElementById('simMotStatus');
+      const motBtn1 = document.getElementById('simMotStep1');
+      const motBtn2 = document.getElementById('simMotStep2');
+      const motBtn3 = document.getElementById('simMotStep3');
+      let motSeconds = 0;
+      let motTimerInterval = null;
+
+      function updateMotTimerText() {
+        const m = String(Math.floor(motSeconds / 60)).padStart(2, '0');
+        const s = String(motSeconds % 60).padStart(2, '0');
+        document.getElementById('simMotTimer').textContent = `${m}:${s}`;
+      }
+
+      motBtn1.addEventListener('click', () => {
+        const fleet = document.getElementById('simMotFleetSelect').value;
+        motSeconds = 0;
+        updateMotTimerText();
+        clearInterval(motTimerInterval);
+        motTimerInterval = setInterval(() => {
+          motSeconds += 1;
+          updateMotTimerText();
+        }, 1000);
+        motStatus.textContent = `🚀 ${fleet} EM TRÂNSITO · Indo entregar na linha`;
+        motStatus.className = 'text-xs sm:text-sm font-extrabold text-cyan-300 mt-0.5';
+        motBtn2.disabled = false;
+      });
+
+      motBtn2.addEventListener('click', () => {
+        const fleet = document.getElementById('simMotFleetSelect').value;
+        motStatus.textContent = `📦 ${fleet} DESCARREGADO · Retornando ao pátio`;
+        motStatus.className = 'text-xs sm:text-sm font-extrabold text-emerald-300 mt-0.5';
+        motBtn3.disabled = false;
+      });
+
+      motBtn3.addEventListener('click', () => {
+        const fleet = document.getElementById('simMotFleetSelect').value;
+        clearInterval(motTimerInterval);
+        motStatus.textContent = `✅ ${fleet} DISPONÍVEL NO PÁTIO · Ciclo concluído!`;
+        motStatus.className = 'text-xs sm:text-sm font-extrabold text-emerald-400 mt-0.5';
+        state.simMotDone = true;
+        ['mot-1', 'mot-2'].forEach((id) => {
+          state.steps[id] = true;
+        });
+        const badge = document.getElementById('simMotBadge');
+        badge.textContent = '✅ Prática Concluída';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300';
+        saveState();
+        refreshUI();
+        showToast('🎉 Ciclo do Motorista concluído! Gerando seu Certificado...');
+        setTimeout(() => {
+          selectTab('concluir');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 1100);
+      });
+
+      if (state.simMotDone) {
+        const badge = document.getElementById('simMotBadge');
+        badge.textContent = '✅ Prática Concluída';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300';
+      }
+
+      // =========================================================
+      // PRÁTICA 4: LIDERANÇA DO TURNO
+      // =========================================================
+      function renderSimLid() {
+        const doneCount = (state.simLid.empAdded ? 1 : 0) + (state.simLid.fleetAdded ? 1 : 0) + (state.simLid.reportChecked ? 1 : 0);
+        document.getElementById('simLidStep1Tag').textContent = state.simLid.empAdded ? '✅ Concluído' : '⬜ Pendente';
+        document.getElementById('simLidStep2Tag').textContent = state.simLid.fleetAdded ? '✅ Concluído' : '⬜ Pendente';
+        document.getElementById('simLidStep3Tag').textContent = state.simLid.reportChecked ? '✅ Concluído' : '⬜ Pendente';
+        const badge = document.getElementById('simLidBadge');
+        if (doneCount === 3) {
+          badge.textContent = '✅ Prática Concluída (3/3)';
+          badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300';
+        } else {
+          badge.textContent = `Pendente (${doneCount}/3 etapas)`;
+        }
+      }
+
+      document.getElementById('simLidAddEmpBtn').addEventListener('click', () => {
+        const mat = document.getElementById('simLidEmpMat').value.trim();
+        const pin = document.getElementById('simLidEmpPin').value.trim();
+        const role = document.getElementById('simLidEmpRole').value;
+        const name = document.getElementById('simLidEmpName').value.trim();
+        if (!mat || pin.length < 4 || !name) {
+          showToast('Preencha Matrícula, PIN de 4 dígitos e Nome Completo.');
+          return;
+        }
+        state.simLid.empAdded = true;
+        saveState();
+        document.getElementById('simLidEmpList').textContent = `✓ Cadastrado no ${state.shift || 'Turno'}: ${name.toUpperCase()} | Mat. ${mat} | PIN ${pin} | Perfil: ${role} (ATIVO)`;
+        renderSimLid();
+        refreshUI();
+        showToast('✅ Colaborador cadastrado na equipe do turno!');
+      });
+
+      document.getElementById('simLidAddFleetBtn').addEventListener('click', () => {
+        const driver = document.getElementById('simLidDriverName').value.trim();
+        const fleet = document.getElementById('simLidFleetNum').value.trim();
+        if (!driver || !fleet) {
+          showToast('Informe o Nome do Motorista e o Número da Frota.');
+          return;
+        }
+        state.simLid.fleetAdded = true;
+        saveState();
+        document.getElementById('simLidFleetList').textContent = `✓ Liberados no ${state.shift || 'Turno'}: Motorista ${driver.toUpperCase()} e FROTA ${fleet} (ATIVO)`;
+        renderSimLid();
+        refreshUI();
+        showToast('✅ Motorista e Frota inseridos no turno!');
+      });
+
+      document.getElementById('simLidCheckReportBtn').addEventListener('click', () => {
+        state.simLid.reportChecked = true;
+        ['lid-1', 'lid-2', 'lid-3', 'lid-4', 'lid-5'].forEach((id) => {
+          state.steps[id] = true;
+        });
+        saveState();
+        const out = document.getElementById('simLidReportOut');
+        out.textContent = [
+          `📊 RELATÓRIO BILÍNGUE (PT/ZH) · ${state.shift || 'TURNO'}`,
+          'Lotes Ativos: 3 | Progresso Geral: 84% (完成率)',
+          'Frotas Ativas no Pátio: FROTA 19, FROTA 07, FROTA 22',
+          'Status Operacional: 100% Auditado pela Liderança'
+        ].join('\n');
+        out.classList.remove('hidden');
+        renderSimLid();
+        refreshUI();
+        if (isLidSimDone()) {
+          showToast('🎉 Prática da Liderança concluída! Gerando seu Certificado...');
+          setTimeout(() => {
+            selectTab('concluir');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }, 1100);
+        } else {
+          showToast('Relatório validado! Complete as etapas 1 e 2 acima para concluir.');
+        }
+      });
+
+      // =========================================================
+      // PRÁTICA 5: ADMIN GERAL
+      // =========================================================
+      const SHIFT_METRICS = {
+        'Turno A': '🔵 TURNO A: 3 Lotes Ativos | 180 paletes enviados | 4 Frotas ativas | 0 divergências',
+        'Turno B': '🟢 TURNO B: 4 Lotes Ativos | 195 paletes enviados | 5 Frotas ativas | 100% em dia',
+        'Turno C': '🟡 TURNO C: 2 Lotes Ativos | 162 paletes enviados | 3 Frotas ativas | 100% em dia',
+        'Geral': '🟣 VISÃO GERAL (TODOS OS TURNOS A+B+C): 9 Lotes | 537 paletes | 12 Frotas operando'
+      };
+
+      function renderSimAdm() {
+        const step1Ok = state.simAdm.shiftsVisited.length >= 2;
+        const doneCount = (step1Ok ? 1 : 0) + (state.simAdm.created ? 1 : 0) + (state.simAdm.reportValidated ? 1 : 0);
+        document.getElementById('simAdmStep1Tag').textContent = step1Ok ? '✅ Concluído' : `⬜ ${state.simAdm.shiftsVisited.length}/2 turnos`;
+        document.getElementById('simAdmStep2Tag').textContent = state.simAdm.created ? '✅ Concluído' : '⬜ Pendente';
+        document.getElementById('simAdmStep3Tag').textContent = state.simAdm.reportValidated ? '✅ Concluído' : '⬜ Pendente';
+
+        const badge = document.getElementById('simAdmBadge');
+        if (doneCount === 3) {
+          badge.textContent = '✅ Prática Concluída (3/3)';
+          badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300';
+        } else {
+          badge.textContent = `Pendente (${doneCount}/3 etapas)`;
+        }
+      }
+
+      document.querySelectorAll('.adm-shift-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sh = btn.dataset.admShift;
+          if (!state.simAdm.shiftsVisited.includes(sh)) {
+            state.simAdm.shiftsVisited.push(sh);
+            saveState();
+          }
+          document.querySelectorAll('.adm-shift-btn').forEach((b) => {
+            b.classList.toggle('ring-2', b.dataset.admShift === sh);
+            b.classList.toggle('ring-purple-400', b.dataset.admShift === sh);
+          });
+          document.getElementById('simAdmShiftSummary').textContent = SHIFT_METRICS[sh] || '';
+          renderSimAdm();
+          refreshUI();
+        });
+      });
+
+      document.getElementById('simAdmAddBtn').addEventListener('click', () => {
+        const targetShift = document.getElementById('simAdmTargetShift').value;
+        const targetRole = document.getElementById('simAdmTargetRole').value;
+        const targetVal = document.getElementById('simAdmTargetVal').value.trim();
+        if (!targetVal) {
+          showToast('Preencha o nome/identificação para cadastrar.');
+          return;
+        }
+        state.simAdm.created = true;
+        saveState();
+        document.getElementById('simAdmCreatedMsg').textContent = `✓ Registrado como Admin Geral: [${targetShift}] ${targetRole} → ${targetVal.toUpperCase()}`;
+        renderSimAdm();
+        refreshUI();
+        showToast('✅ Cadastro multi-turno registrado!');
+      });
+
+      document.getElementById('simAdmValidateBtn').addEventListener('click', () => {
+        state.simAdm.reportValidated = true;
+        ['adm-1', 'adm-2', 'adm-3', 'adm-4', 'adm-5'].forEach((id) => {
+          state.steps[id] = true;
+        });
+        saveState();
+        const out = document.getElementById('simAdmReportOut');
+        out.textContent = [
+          '👑 RELATÓRIO CONSOLIDADO GLOBAL · TODOS OS TURNOS (PT/ZH)',
+          '• Turno A: 180 paletes | 12 viagens | Líder OK',
+          '• Turno B: 195 paletes | 14 viagens | Líder OK',
+          '• Turno C: 162 paletes | 11 viagens | Líder OK',
+          '• Total Consolidado Planta: 537 paletes · Auditoria 100% Aprovada'
+        ].join('\n');
+        out.classList.remove('hidden');
+        renderSimAdm();
+        refreshUI();
+        if (isAdmSimDone()) {
+          showToast('🎉 Prática de Admin Geral concluída! Gerando seu Certificado...');
+          setTimeout(() => {
+            selectTab('concluir');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }, 1100);
+        } else {
+          showToast('Relatório validado! Complete as etapas 1 e 2 acima para concluir.');
+        }
+      });
+
+      // Botão rápido na Aba Final para confirmar entendimento
+      document.getElementById('quickCompleteAllBtn').addEventListener('click', () => {
+        if (!state.role) return;
+        getRoleStepsIds(state.role).forEach((id) => {
+          state.steps[id] = true;
+        });
+        if (state.role === 'Operador Logístico') {
+          state.simOpDone = true;
+          state.simEstDone = true;
+        }
+        if (state.role === 'Estoquista') state.simEstDone = true;
+        if (state.role === 'Motorista') state.simMotDone = true;
+        if (state.role === 'Liderança do Turno') {
+          state.simLid = { empAdded: true, fleetAdded: true, reportChecked: true };
+        }
+        if (state.role === 'Admin Geral') {
+          state.simAdm = { shiftsVisited: ['Turno A', 'Geral'], created: true, reportValidated: true };
+        }
+        saveState();
+        renderSimOp();
+        renderSimEstoque();
+        renderSimLid();
+        renderSimAdm();
+        refreshUI();
+        showToast('✅ Treinamento confirmado e Certificado liberado!');
+      });
+
+      // =========================================================
+      // CÓPIA, DOWNLOAD E ENVIO DIRETO NO WHATSAPP COM CERTIFICADO
+      // =========================================================
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+        return ok;
+      }
+
+      function getCertFileName() {
+        const sanitize = (str) => (str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-zA-Z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+        const safeName = sanitize(state.name.trim()) || 'Colaborador';
+        const safeShift = sanitize(state.shift) || 'Turno';
+        return `Certificado-BYD-Entrega-Materiais-${safeName}-${safeShift}.png`;
+      }
+
+      function triggerDirectCertificateDownload() {
+        const canvas = document.getElementById('certificateCanvas');
+        if (!canvas) return;
+        renderCertificateCanvas();
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = getCertFileName();
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+
+      document.getElementById('downloadCertBtn').addEventListener('click', () => {
+        triggerDirectCertificateDownload();
+        showToast('💾 Certificado PNG baixado na pasta Downloads/Galeria!');
+      });
+
+      document.getElementById('copyReceiptBtn').addEventListener('click', async () => {
+        const msg = buildWhatsappMessage();
+        const copied = await copyToClipboard(msg);
+        const fb = document.getElementById('exportFeedback');
+        fb.textContent = copied
+          ? '📋 Comprovante copiado! Agora é só colar no grupo do WhatsApp.'
+          : 'Selecione o texto verde acima e toque em Copiar.';
+        fb.classList.remove('hidden');
+        showToast(copied ? '📋 Texto copiado!' : 'Copie o texto acima.');
+      });
+
+      // =========================================================
+      // COMPARTILHAMENTO CONJUNTO: FOTO + DESCRIÇÃO DE UMA VEZ
+      // Usa a Web Share API com arquivo (navigator.share + files).
+      // É a única forma de o navegador entregar imagem e texto
+      // juntos para o WhatsApp — o link wa.me só leva texto.
+      // =========================================================
+      function getCertificateFile() {
+        return new Promise((resolve) => {
+          const canvas = document.getElementById('certificateCanvas');
+          if (!canvas) { resolve(null); return; }
+          renderCertificateCanvas();
+          if (!canvas.toBlob) { resolve(null); return; }
+          canvas.toBlob((blob) => {
+            if (!blob) { resolve(null); return; }
+            try {
+              resolve(new File([blob], getCertFileName(), { type: 'image/png' }));
+            } catch (_) {
+              resolve(null);
+            }
+          }, 'image/png');
+        });
+      }
+
+      function updateShareSupportHint() {
+        const hint = document.getElementById('shareSupportHint');
+        if (!hint) return;
+        let supportsFiles = false;
+        try {
+          const probe = new File([''], 'probe.png', { type: 'image/png' });
+          supportsFiles = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [probe] }));
+        } catch (_) { supportsFiles = false; }
+        hint.textContent = supportsFiles
+          ? '✓ Seu aparelho suporta o envio conjunto: foto + descrição vão numa única mensagem.'
+          : 'Neste navegador o envio conjunto não é suportado — ao tocar em compartilhar, a foto será baixada e o WhatsApp abrirá com a descrição pronta para você anexar a foto.';
+      }
+      updateShareSupportHint();
+
+      document.getElementById('sendWhatsappBtn').addEventListener('click', async () => {
+        if (!isTrainingUnlocked()) {
+          showToast('Complete seu cadastro e inicie sua trilha antes de compartilhar.');
+          return;
+        }
+
+        const btn = document.getElementById('sendWhatsappBtn');
+        const fb = document.getElementById('exportFeedback');
+        const msg = buildWhatsappMessage();
+        const originalBtnHTML = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳ Preparando foto + descrição…</span>';
+
+        try {
+          const file = await getCertificateFile();
+
+          // 1) Caminho ideal: compartilhar ARQUIVO + TEXTO juntos
+          if (file && navigator.share && navigator.canShare) {
+            const shareData = { files: [file], text: msg, title: 'Certificado — Treinamento BYD Entrega de Materiais' };
+            if (navigator.canShare(shareData)) {
+              try {
+                await navigator.share(shareData);
+                const okMsg = '✅ Compartilhamento concluído! Foto e descrição foram enviadas juntas.';
+                fb.textContent = okMsg;
+                fb.classList.remove('hidden');
+                showToast(okMsg);
+                return;
+              } catch (err) {
+                if (err && err.name === 'AbortError') {
+                  showToast('Compartilhamento cancelado — toque novamente e escolha o WhatsApp.');
+                  return;
+                }
+                // Se falhar por outro motivo, cai para o plano B abaixo
+              }
+            }
+          }
+
+          // 2) Plano B: share só de texto (sem arquivo) — baixa a foto antes
+          if (navigator.share) {
+            triggerDirectCertificateDownload();
+            try {
+              await navigator.share({ title: 'Certificado — Treinamento BYD Entrega de Materiais', text: msg });
+              fb.textContent = 'Foto baixada na galeria e descrição compartilhada. Se o WhatsApp abriu só com o texto, anexe a foto baixada na mesma conversa.';
+              fb.classList.remove('hidden');
+              showToast('Foto baixada — anexe ela junto da descrição no WhatsApp.');
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') {
+                showToast('Compartilhamento cancelado.');
+                return;
+              }
+            }
+          }
+
+          // 3) Plano C (navegador sem Web Share): baixa a foto, copia a
+          // descrição e abre o WhatsApp com o texto pronto.
+          triggerDirectCertificateDownload();
+          await copyToClipboard(msg);
+          const fallbackMsg = 'Foto baixada e descrição copiada. Abrindo o WhatsApp: escolha o grupo, anexe a foto baixada e a descrição já vai no texto.';
+          fb.textContent = fallbackMsg;
+          fb.classList.remove('hidden');
+          showToast(fallbackMsg);
+          const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+          setTimeout(() => { window.open(waUrl, '_blank', 'noopener'); }, 300);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalBtnHTML;
+        }
+      });
+
+      // Inicialização
+      if (isTrainingUnlocked()) {
+        activeTab = allowedTabsForRole(state.role)[0];
+      }
+      renderSimOp();
+      renderSimEstoque();
+      renderSimLid();
+      renderSimAdm();
+      refreshUI();
+    })();
+  </script>
+
+</body>
+</html>
