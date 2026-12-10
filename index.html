@@ -199,7 +199,7 @@
           </div>
         </div>
 
-        <!-- Seleção de Função (5 Perfis) -->
+        <!-- Seleção de Função (4 Perfis) -->
         <div>
           <span class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
             3. Selecione sua Função *
@@ -212,16 +212,6 @@
               </div>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
                 Instalar App → Operação → Estoquista → Certificado
-              </p>
-            </button>
-
-            <button type="button" data-role="Estoquista"
-                    class="role-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-left transition active:scale-98">
-              <div class="flex items-center gap-2 font-extrabold text-xs sm:text-sm">
-                <span class="text-lg">📥</span><span>Estoquista</span>
-              </div>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
-                Instalar App → Estoquista → Certificado
               </p>
             </button>
 
@@ -1940,7 +1930,7 @@
           headerBadge.classList.add('hidden');
         }
 
-        // Botões de Função (5 perfis)
+        // Botões de Função (4 perfis)
         document.querySelectorAll('.role-btn').forEach((btn) => {
           const selected = state.role === btn.dataset.role;
           btn.classList.toggle('border-cyan-500', selected);
