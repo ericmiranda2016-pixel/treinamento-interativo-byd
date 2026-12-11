@@ -153,6 +153,10 @@
                 class="tab-btn whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition">
           <span>👑</span><span id="tabLabelAdmin">1. Admin Geral</span>
         </button>
+        <button type="button" data-tab="coordenador"
+                class="tab-btn whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition">
+          <span>📊</span><span id="tabLabelCoordenador">1. Coordenador</span>
+        </button>
         <button type="button" data-tab="concluir"
                 class="tab-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition">
           <span>🏆</span><span id="tabLabelConcluir">Certificado</span>
@@ -200,7 +204,7 @@
           </div>
         </div>
 
-        <!-- Seleção de Função (4 Perfis) -->
+        <!-- Seleção de Função (5 Perfis) -->
         <div>
           <span class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
             3. Selecione sua Função *
@@ -236,6 +240,16 @@
               </p>
             </button>
 
+            <button type="button" data-role="Coordenador"
+                    class="role-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-left transition active:scale-98">
+              <div class="flex items-center gap-2 font-extrabold text-xs sm:text-sm">
+                <span class="text-lg">📊</span><span>Coordenador</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                Instalar App → Coordenador (Cockpit + Frotas) → Certificado
+              </p>
+            </button>
+
             <button type="button" data-role="Admin Geral"
                     class="role-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-left transition active:scale-98">
               <div class="flex items-center gap-2 font-extrabold text-xs sm:text-sm">
@@ -248,11 +262,14 @@
           </div>
         </div>
 
-        <!-- Seleção de Turno A, B, C (e Geral para Admin Geral) -->
+        <!-- Seleção de Turno A, B, C (Geral para Admin Geral; só Geral para Coordenador, sem turno vinculado) -->
         <div>
-          <span class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
+          <span id="shiftSelectorLabel" class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
             4. Selecione o Turno *
           </span>
+          <p id="shiftHint" class="hidden text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 leading-snug">
+            O Coordenador não tem turno vinculado: acompanha os três turnos e a visão Geral, por isso o cadastro fica em <strong>Geral / Todos os Turnos</strong>.
+          </p>
           <div class="grid grid-cols-3 gap-2" id="shiftSelector">
             <button type="button" data-shift="Turno A"
                     class="shift-btn py-3 px-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition active:scale-95">
@@ -398,7 +415,7 @@
           </label>
         </div>
         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-          <strong>Operador, Estoquista, Liderança e Admin Geral</strong> digitam <strong>Matrícula + PIN de 4 dígitos</strong>.<br />
+          <strong>Operador, Estoquista, Liderança, Coordenador e Admin Geral</strong> digitam <strong>Matrícula + PIN de 4 dígitos</strong> (o Coordenador não tem turno vinculado e entra direto no Cockpit).<br />
           <strong>Motorista</strong> digita <strong>APENAS o PIN de 4 dígitos</strong> (campo Matrícula fica vazio).
         </p>
         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
@@ -406,7 +423,7 @@
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-white">
           <div class="rounded-2xl bg-[#0B0F19] border border-cyan-500/40 p-3 text-xs space-y-2">
-            <div class="text-[11px] font-bold text-cyan-400 uppercase">📦 Operação / Estoque / Líder / Admin</div>
+            <div class="text-[11px] font-bold text-cyan-400 uppercase">📦 Operação / Estoque / Líder / Coordenador / Admin</div>
             <div class="px-2.5 py-2 rounded-lg bg-[#131A2A] border border-slate-700 font-mono">Matrícula: <span class="text-cyan-300 font-bold">104582</span></div>
             <div class="px-2.5 py-2 rounded-lg bg-[#131A2A] border border-cyan-500 font-mono">PIN (4 dígitos): <span class="text-cyan-300 font-bold">••••</span></div>
           </div>
@@ -1096,7 +1113,7 @@
           </label>
         </div>
         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-          Toque na aba <strong>"Cadastros"</strong> → seção <strong>"Equipe e Acessos do Turno"</strong>. Preencha <strong>Matrícula</strong>, <strong>PIN (4 dígitos)</strong>, <strong>Nome Completo</strong>, selecione o <strong>Perfil</strong> (<code>OPERADOR</code>, <code>ESTOQUISTA</code>, <code>MOTORISTA</code> ou <code>SUPORTE_TURNO</code>), deixe Status <strong>ATIVO</strong> e clique em <strong>"＋ Cadastrar funcionário"</strong>. O turno já vem travado automaticamente no seu turno!
+          Toque na aba <strong>"Cadastros"</strong> → seção <strong>"Equipe e Acessos do Turno"</strong>. Preencha <strong>Matrícula</strong>, <strong>PIN (4 dígitos)</strong>, <strong>Nome Completo</strong>, selecione o <strong>Perfil</strong> (<code>OPERADOR</code>, <code>ESTOQUISTA</code>, <code>MOTORISTA</code> ou <code>SUPORTE_TURNO</code>), deixe Status <strong>ATIVO</strong> e clique em <strong>"＋ Cadastrar funcionário"</strong>. O turno já vem travado automaticamente no seu turno! Atenção: <strong>Coordenador não aparece nessa lista</strong> — quem cadastra Coordenador é só o Admin Geral, e a liderança também não altera um Coordenador já cadastrado.
         </p>
         <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
           <div class="text-[11px] font-bold text-indigo-400 uppercase mb-2">🖼️ Gravura da Tela — ⚙️ Cadastros → Equipe e Acessos do Turno</div>
@@ -1393,7 +1410,7 @@
           </label>
         </div>
         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-          Em <strong>"Cadastros"</strong> → <strong>"Equipe e Acessos do Turno"</strong>, você pode cadastrar operadores, motoristas, líderes (<code>LIDER_TURNO</code>) e suportes (<code>SUPORTE_TURNO</code>) selecionando livremente <strong>Turno A</strong>, <strong>Turno B</strong> ou <strong>Turno C</strong> e filtrando a listagem por turno.
+          Em <strong>"Cadastros"</strong> → <strong>"Equipe e Acessos do Turno"</strong>, você pode cadastrar operadores, motoristas, líderes (<code>LIDER_TURNO</code>) e suportes (<code>SUPORTE_TURNO</code>) selecionando livremente <strong>Turno A</strong>, <strong>Turno B</strong> ou <strong>Turno C</strong> e filtrando a listagem por turno. É também <strong>só você, Admin Geral, quem cadastra o Coordenador</strong> (matrícula + PIN, <strong>sem turno vinculado</strong>): ele enxerga Cockpit e Frotas dos três turnos e da visão Geral, somente para leitura — a liderança não vê essa opção nem mexe num Coordenador existente.
         </p>
         <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
           <div class="text-[11px] font-bold text-purple-400 uppercase mb-2">🖼️ Gravura da Tela — Cadastro Multi-Turno de Lideranças &amp; Equipe</div>
@@ -1524,6 +1541,7 @@
               </select>
               <select id="simAdmTargetRole" class="px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white">
                 <option value="LIDER_TURNO">LIDER_TURNO</option>
+                <option value="COORDENADOR">COORDENADOR (sem turno)</option>
                 <option value="OPERADOR">OPERADOR</option>
                 <option value="FROTA">FROTA / REBOCADOR</option>
               </select>
@@ -1548,6 +1566,240 @@
               📊 Gerar Relatório Consolidado Global (Turnos A + B + C)
             </button>
             <pre id="simAdmReportOut" class="hidden whitespace-pre-wrap font-mono text-[11px] bg-[#0B0F19] text-emerald-300 p-3 rounded-xl border border-emerald-700/60"></pre>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex justify-end">
+        <button type="button" data-go-tab="concluir" class="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow">
+          Avançar para Certificado →
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ABA: TREINAMENTO COORDENADOR (EXCLUSIVO COORDENADOR)      -->
+    <!-- ========================================================= -->
+    <div id="tab-coordenador" class="tab-panel hidden space-y-4">
+      <div class="bg-gradient-to-br from-sky-700 to-cyan-800 text-white rounded-2xl p-5 shadow-md">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-extrabold mb-2">PERFIL GESTÃO: 📊 COORDENADOR</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Passo a Passo do Coordenador — Visão dos Três Turnos</h2>
+        <p class="text-sm text-sky-50 mt-1.5">
+          Você acompanha a operação inteira sem estar preso a um turno: <strong>Cockpit completo dos Turnos A, B, C e da visão Geral</strong> e <strong>Frotas de gestão</strong>, com os três relatórios PNG bilíngues. É um perfil <strong>somente de leitura</strong> — você consulta tudo, mas não lança, não edita e não fecha turno. Ao concluir a prática abaixo, você irá direto para o seu <strong>Certificado</strong>!
+        </p>
+      </div>
+
+      <!-- Passo Coordenador 1 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="coord-1">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-extrabold flex items-center justify-center shrink-0">1</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Entrar com Matrícula + PIN, Direto no Cockpit</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Seu acesso é criado <strong>só pelo Admin Geral</strong>, com <strong>matrícula + PIN de 4 dígitos</strong> e <strong>sem turno vinculado</strong> — você não escolhe Turno A, B ou C para entrar. Ao logar, o app abre <strong>direto no Cockpit</strong>. Na sua tela aparecem só <strong>Cockpit</strong> e <strong>Frotas (gestão)</strong>: não existem Operação, Estoque, portal do motorista nem Cadastros para o seu perfil.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-sky-400 uppercase mb-2">🖼️ Gravura da Tela — Login do Coordenador → Cockpit</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-slate-700 font-mono">Matrícula: <span class="text-sky-300 font-bold">104582</span></div>
+              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-sky-500 font-mono">PIN (4 dígitos): <span class="text-sky-300 font-bold">••••</span></div>
+            </div>
+            <div class="flex gap-2 font-extrabold text-center">
+              <div class="flex-1 py-2 rounded-lg bg-sky-950/70 border border-sky-500 text-sky-200">📊 Cockpit 👈 abre aqui</div>
+              <div class="flex-1 py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-slate-200">🚛 Frotas (gestão)</div>
+            </div>
+            <div class="text-[11px] text-slate-400">Sem turno vinculado · sem Operação, Estoque, portal do motorista e Cadastros</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Coordenador 2 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="coord-2">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-extrabold flex items-center justify-center shrink-0">2</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Cockpit dos Três Turnos e da Visão Geral</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          No <strong>Cockpit</strong>, use os <strong>filtros de data e de turno</strong> para olhar o <strong>Turno A, B, C ou a visão Geral</strong> (os três juntos). Ficam visíveis os <strong>KPIs</strong> e os botões de relatório; <strong>Progresso dos Lotes</strong>, <strong>Volume por Modelo</strong>, <strong>Produtividade por Motorista</strong>, <strong>Resumo Bilíngue</strong> e <strong>Auditoria</strong> ficam <strong>recolhidos, com um resumo no título</strong> — toque no título para abrir cada seção. <strong>Lote com divergência</strong> (enviado maior que o recebido) vem <strong>sinalizado com selo "Divergência" e barra vermelha</strong>, o resumo do bloco fechado avisa em vermelho (ex.: <strong>"12 lotes · 1 com divergência"</strong>) e a faixa <strong>"Atenção agora"</strong> no topo destaca o problema: toque em <strong>"Ver lote"</strong> e o app <strong>abre o bloco, desce até o cartão exato do lote e pisca o destaque</strong>.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-sky-400 uppercase mb-2">🖼️ Gravura da Tela — 📊 Cockpit do Coordenador</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2 text-xs">
+            <div class="grid grid-cols-4 gap-1.5 text-center font-extrabold">
+              <div class="py-2 rounded-lg bg-[#0B0F19] border border-sky-500/60 text-sky-300">Turno A</div>
+              <div class="py-2 rounded-lg bg-[#0B0F19] border border-emerald-500/60 text-emerald-300">Turno B</div>
+              <div class="py-2 rounded-lg bg-[#0B0F19] border border-amber-500/60 text-amber-300">Turno C</div>
+              <div class="py-2 rounded-lg bg-purple-950/80 border-2 border-purple-400 text-purple-200">🌐 Geral 👈</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-lg bg-[#0B0F19] border border-slate-800"><span class="text-cyan-400 font-black">84%</span><div class="text-[10px] text-slate-400">Progresso Lotes</div></div>
+              <div class="p-2 rounded-lg bg-[#0B0F19] border border-slate-800"><span class="text-emerald-400 font-black">537</span><div class="text-[10px] text-slate-400">Paletes (Geral)</div></div>
+              <div class="p-2 rounded-lg bg-[#0B0F19] border border-slate-800"><span class="text-amber-400 font-black">37</span><div class="text-[10px] text-slate-400">Viagens</div></div>
+            </div>
+            <div class="space-y-1.5 font-extrabold">
+              <div class="p-2 rounded-lg bg-rose-950/60 border border-rose-500/60 flex items-center justify-between"><span>⚠️ Atenção agora: lote com divergência</span><span class="px-2 py-0.5 rounded bg-rose-700 font-extrabold">Ver lote 👈</span></div>
+              <div class="p-2 rounded-lg bg-[#0B0F19] border border-slate-700 flex items-center justify-between"><span>▸ Progresso dos Lotes</span><span class="text-rose-400 font-bold">12 lotes · 1 com divergência</span></div>
+              <div class="p-2 rounded-lg bg-[#0B0F19] border border-slate-700 flex items-center justify-between"><span>▸ Volume por Modelo · Produtividade · Resumo Bilíngue · Auditoria</span><span class="text-slate-400">▸</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Coordenador 3 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="coord-3">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-extrabold flex items-center justify-center shrink-0">3</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Gerar os Três Relatórios PNG Bilíngues (PT/ZH)</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Com o filtro de data/turno já escolhido, você gera os <strong>três relatórios em imagem (PNG), bilíngues PT/ZH</strong>: o <strong>Relatório do Turno</strong> (geral), <strong>Pendências do Piso</strong> e <strong>Cobrança de Estoque</strong> — prontos para enviar no WhatsApp. Eles saem com a placa do turno, a <strong>faixa de responsáveis</strong> (Coordenador, Liderança e quem gerou logado) e o carimbo <strong>FECHADO</strong> ou <strong>EM ANDAMENTO</strong>. Gerar relatório é consulta, por isso está liberado para você; já o <strong>complemento das observações</strong> quem escreve é a liderança/suporte/admin — no seu perfil ele não aparece para edição.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-sky-400 uppercase mb-2">🖼️ Gravura da Tela — Relatórios PNG do Cockpit</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2 text-xs font-extrabold text-center">
+            <div class="py-2.5 rounded-xl bg-cyan-600">Gerar Relatório do Turno (PNG PT/ZH) 👈</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="py-2.5 rounded-xl bg-[#0B0F19] border border-sky-500/60 text-sky-200">Pendências do Piso (PNG PT/ZH)</div>
+              <div class="py-2.5 rounded-xl bg-[#0B0F19] border border-sky-500/60 text-sky-200">Cobrança de Estoque (PNG PT/ZH)</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Coordenador 4 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="coord-4">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-extrabold flex items-center justify-center shrink-0">4</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Frotas de Gestão: Radar, SLA, Desempenho e Ocorrências</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Na aba <strong>"Frotas"</strong> você vê a gestão, não o portal do motorista: ficam visíveis os <strong>filtros, os KPIs e o Radar em tempo real</strong> (rebocadores no pátio, viagens em trânsito e tempos de ciclo, com o <strong>SLA de 50 min</strong>). <strong>Viagens acima de 50 min</strong> (contagem em <strong>vermelho</strong> quando há atraso), <strong>desempenho por motorista</strong> e <strong>ocorrências</strong> (contagem em <strong>âmbar</strong>) ficam recolhidos, com a contagem no título — toque para abrir. Você <strong>não altera metas nem cobra atraso</strong> pelo app: isso continua com a liderança/admin.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-sky-400 uppercase mb-2">🖼️ Gravura da Tela — 🚛 Frotas de Gestão</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between p-2 rounded-lg bg-[#0B0F19] border border-emerald-500/40">
+              <span class="font-extrabold">🚛 FROTA 19 · ANGELO</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 text-[10px] font-bold">● DISPONÍVEL NO PÁTIO</span>
+            </div>
+            <div class="flex items-center justify-between p-2 rounded-lg bg-[#0B0F19] border border-cyan-500/40">
+              <span class="font-extrabold">🚛 FROTA 07 · CARLOS SILVA</span>
+              <span class="px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 text-[10px] font-bold">🚀 EM TRÂNSITO (06 min · SLA 50)</span>
+            </div>
+            <div class="text-[10px] font-bold text-slate-400 pt-1">RADAR EM TEMPO REAL ↑ · ABAIXO, RECOLHIDO (TOQUE PARA ABRIR):</div>
+            <div class="flex items-center justify-between p-2 rounded-lg bg-[#0B0F19] border border-red-500/50"><span>▸ Viagens acima de 50 min (SLA)</span><span class="px-2 py-0.5 rounded bg-red-950 text-red-300 text-[10px] font-black">contagem</span></div>
+            <div class="flex items-center justify-between p-2 rounded-lg bg-[#0B0F19] border border-slate-700"><span>▸ Desempenho por motorista</span><span class="text-slate-400">resumo no título</span></div>
+            <div class="flex items-center justify-between p-2 rounded-lg bg-[#0B0F19] border border-amber-500/50"><span>▸ Ocorrências</span><span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 text-[10px] font-black">contagem</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Passo Coordenador 5 -->
+      <article class="step-card bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="coord-5">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-extrabold flex items-center justify-center shrink-0">5</span>
+            <h3 class="text-base sm:text-lg font-extrabold">O Que Você Não Faz: Somente Leitura</h3>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+            <input type="checkbox" class="step-check w-4 h-4 accent-emerald-600 rounded" />
+            <span>Aprendi</span>
+          </label>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          Seu perfil é <strong>somente leitura de verdade</strong>, na tela e por baixo dela: <strong>não vê</strong> Operação, Estoque, portal do motorista nem Cadastros; <strong>não tem</strong> cartão de fechamento/passagem de turno, complemento de observações, edição de metas nem cobrança de atraso. Se alguma escrita fosse tentada, ela é <strong>negada e nem entra na fila offline</strong> — nada fica pendente para sincronizar depois. Achou algo para corrigir? <strong>Acione a liderança do turno ou o Admin Geral</strong>: são eles que lançam, ajustam e fecham o turno.
+        </p>
+        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
+          <div class="text-[11px] font-bold text-sky-400 uppercase mb-2">🖼️ Gravura da Tela — Limites do Perfil Coordenador</div>
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold">
+            <div class="p-2.5 rounded-lg bg-emerald-950/60 border border-emerald-500/60 text-emerald-200">✅ Você vê: Cockpit (A · B · C · Geral), divergências, 3 relatórios PNG e Frotas de gestão</div>
+            <div class="p-2.5 rounded-lg bg-rose-950/60 border border-rose-500/60 text-rose-200">🚫 Você não faz: lançar, editar, cadastrar, fechar/passar turno, escrever complemento, mexer em metas ou cobrar atraso</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRÁTICA INTERATIVA: COORDENADOR -->
+      <section class="rounded-2xl bg-[#0B0F19] text-slate-100 border-2 border-sky-500 shadow-xl overflow-hidden">
+        <div class="bg-[#131A2A] border-b border-[#243049] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-black tracking-widest text-sky-400 uppercase">PRÁTICA INTERATIVA DO COORDENADOR</div>
+            <div class="text-xs sm:text-sm font-extrabold text-white">📊 COCKPIT + FROTAS DE GESTÃO · SOMENTE LEITURA</div>
+          </div>
+          <span id="simCoordBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300">Pendente (0/3 etapas)</span>
+        </div>
+
+        <div class="p-4 space-y-3.5">
+          <!-- Etapa Prática 1: Alternar a visão do Cockpit entre os turnos e o Geral -->
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">1. Alternar a Visão do Cockpit (Turnos A, B, C e Geral)</h4>
+              <span id="simCoordStep1Tag" class="text-[11px] font-extrabold text-amber-300">⬜ Pendente</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5" id="simCoordShiftBtns">
+              <button type="button" data-coord-shift="Turno A" class="coord-shift-btn py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-xs font-extrabold text-sky-300">Turno A</button>
+              <button type="button" data-coord-shift="Turno B" class="coord-shift-btn py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-xs font-extrabold text-emerald-300">Turno B</button>
+              <button type="button" data-coord-shift="Turno C" class="coord-shift-btn py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-xs font-extrabold text-amber-300">Turno C</button>
+              <button type="button" data-coord-shift="Geral" class="coord-shift-btn py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-xs font-extrabold text-purple-300">🌐 Geral</button>
+            </div>
+            <div id="simCoordShiftSummary" class="p-2.5 rounded-lg bg-[#0B0F19] border border-slate-800 text-xs text-slate-300">
+              Toque em pelo menos duas visões acima para conferir os KPIs de cada turno e da visão Geral.
+            </div>
+          </div>
+
+          <!-- Etapa Prática 2: Gerar um dos três relatórios PNG bilíngues -->
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">2. Gerar um Relatório PNG Bilíngue (PT/ZH)</h4>
+              <span id="simCoordStep2Tag" class="text-[11px] font-extrabold text-amber-300">⬜ Pendente</span>
+            </div>
+            <select id="simCoordReportType" class="w-full px-3 py-2.5 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white">
+              <option value="Relatório do Turno">Relatório do Turno (geral)</option>
+              <option value="Pendências do Piso">Pendências do Piso</option>
+              <option value="Cobrança de Estoque">Cobrança de Estoque</option>
+            </select>
+            <button id="simCoordReportBtn" type="button"
+                    class="w-full py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-xs sm:text-sm shadow transition">
+              📊 Gerar Relatório PNG (PT/ZH)
+            </button>
+            <pre id="simCoordReportOut" class="hidden whitespace-pre-wrap font-mono text-[11px] bg-[#0B0F19] text-sky-200 p-3 rounded-xl border border-sky-700/60"></pre>
+          </div>
+
+          <!-- Etapa Prática 3: Conferir Frotas de gestão (radar, SLA, desempenho, ocorrências) -->
+          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">3. Conferir as Frotas de Gestão (Radar, SLA e Ocorrências)</h4>
+              <span id="simCoordStep3Tag" class="text-[11px] font-extrabold text-amber-300">⬜ Pendente</span>
+            </div>
+            <button id="simCoordFrotasBtn" type="button"
+                    class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow transition">
+              🚛 Verificar Radar, SLA, Desempenho e Ocorrências
+            </button>
+            <pre id="simCoordFrotasOut" class="hidden whitespace-pre-wrap font-mono text-[11px] bg-[#0B0F19] text-emerald-300 p-3 rounded-xl border border-emerald-700/60"></pre>
           </div>
         </div>
       </section>
@@ -1686,7 +1938,8 @@
         simEstDone: false,
         simMotDone: false,
         simLid: { empAdded: false, fleetAdded: false, reportChecked: false },
-        simAdm: { shiftsVisited: [], created: false, reportValidated: false }
+        simAdm: { shiftsVisited: [], created: false, reportValidated: false },
+        simCoord: { shiftsVisited: [], reportGenerated: false, frotasChecked: false }
       };
 
       let state = { ...defaultState };
@@ -1702,6 +1955,11 @@
               ...defaultState.simAdm,
               ...(saved.simAdm || {}),
               shiftsVisited: Array.isArray(saved.simAdm?.shiftsVisited) ? saved.simAdm.shiftsVisited : []
+            },
+            simCoord: {
+              ...defaultState.simCoord,
+              ...(saved.simCoord || {}),
+              shiftsVisited: Array.isArray(saved.simCoord?.shiftsVisited) ? saved.simCoord.shiftsVisited : []
             }
           };
         }
@@ -1775,6 +2033,7 @@
         if (role === 'Estoquista') return ['instalar', 'estoque', 'concluir'];
         if (role === 'Motorista') return ['instalar', 'motorista', 'concluir'];
         if (role === 'Liderança do Turno') return ['instalar', 'lider', 'concluir'];
+        if (role === 'Coordenador') return ['instalar', 'coordenador', 'concluir'];
         if (role === 'Admin Geral') return ['instalar', 'admin', 'concluir'];
         return [];
       }
@@ -1793,6 +2052,9 @@
         if (role === 'Liderança do Turno') {
           return [...base, 'lid-1', 'lid-2', 'lid-3', 'lid-4', 'lid-5'];
         }
+        if (role === 'Coordenador') {
+          return [...base, 'coord-1', 'coord-2', 'coord-3', 'coord-4', 'coord-5'];
+        }
         if (role === 'Admin Geral') {
           return [...base, 'adm-1', 'adm-2', 'adm-3', 'adm-4', 'adm-5'];
         }
@@ -1801,6 +2063,10 @@
 
       function isLidSimDone() {
         return state.simLid.empAdded && state.simLid.fleetAdded && state.simLid.reportChecked;
+      }
+
+      function isCoordSimDone() {
+        return state.simCoord.shiftsVisited.length >= 2 && state.simCoord.reportGenerated && state.simCoord.frotasChecked;
       }
 
       function isAdmSimDone() {
@@ -1822,6 +2088,8 @@
           simUnitsDone = state.simMotDone ? 1 : 0;
         } else if (state.role === 'Liderança do Turno') {
           simUnitsDone = isLidSimDone() ? 1 : 0;
+        } else if (state.role === 'Coordenador') {
+          simUnitsDone = isCoordSimDone() ? 1 : 0;
         } else if (state.role === 'Admin Geral') {
           simUnitsDone = isAdmSimDone() ? 1 : 0;
         }
@@ -2029,10 +2297,18 @@
         const matInput = document.getElementById('collabMatricula');
         if (matInput.value !== state.matricula) matInput.value = state.matricula;
 
-        // Mostra opção "Geral / Todos os Turnos" somente se Admin Geral estiver selecionado
+        // "Geral / Todos os Turnos": Admin Geral escolhe entre A/B/C/Geral;
+        // Coordenador não tem turno vinculado, então fica só no Geral
+        // (automático, sem A/B/C) — é assim que ele sai no certificado.
         const shiftBtnGeral = document.getElementById('shiftBtnGeral');
         const shiftGrid = document.getElementById('shiftSelector');
-        if (state.role === 'Admin Geral') {
+        const isCoordenador = state.role === 'Coordenador';
+        const canGeral = state.role === 'Admin Geral' || isCoordenador;
+        if (isCoordenador) {
+          state.shift = 'Geral / Todos os Turnos';
+          shiftBtnGeral.classList.remove('hidden');
+          shiftGrid.className = 'grid grid-cols-1 gap-2';
+        } else if (state.role === 'Admin Geral') {
           shiftBtnGeral.classList.remove('hidden');
           shiftGrid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2';
         } else {
@@ -2042,12 +2318,17 @@
             state.shift = '';
           }
         }
+        document.getElementById('shiftSelectorLabel').textContent = isCoordenador
+          ? '4. Turno — sem turno vinculado'
+          : '4. Selecione o Turno *';
+        document.getElementById('shiftHint').classList.toggle('hidden', !isCoordenador);
 
         // Botões de Turno
         document.querySelectorAll('.shift-btn').forEach((btn) => {
           const s = btn.dataset.shift;
           const selected = state.shift === s;
-          const isGeralHidden = btn.id === 'shiftBtnGeral' && state.role !== 'Admin Geral';
+          const isGeralHidden = (btn.id === 'shiftBtnGeral' && !canGeral) ||
+            (btn.id !== 'shiftBtnGeral' && isCoordenador);
           btn.className = `shift-btn ${isGeralHidden ? 'hidden' : ''} py-3 px-2 rounded-xl border-2 font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition active:scale-95`;
           if (selected && SHIFT_STYLES[s]) {
             btn.classList.add(...SHIFT_STYLES[s].btn);
@@ -2067,7 +2348,7 @@
           headerBadge.classList.add('hidden');
         }
 
-        // Botões de Função (4 perfis)
+        // Botões de Função (5 perfis)
         document.querySelectorAll('.role-btn').forEach((btn) => {
           const selected = state.role === btn.dataset.role;
           btn.classList.toggle('border-cyan-500', selected);
@@ -2148,6 +2429,10 @@
         } else if (state.role === 'Liderança do Turno') {
           document.getElementById('tabLabelInstalar').textContent = '0. Instalar App & Acesso';
           document.getElementById('tabLabelLider').textContent = '1. Liderança do Turno';
+          document.getElementById('tabLabelConcluir').textContent = '2. Certificado';
+        } else if (state.role === 'Coordenador') {
+          document.getElementById('tabLabelInstalar').textContent = '0. Instalar App & Acesso';
+          document.getElementById('tabLabelCoordenador').textContent = '1. Coordenador';
           document.getElementById('tabLabelConcluir').textContent = '2. Certificado';
         } else if (state.role === 'Admin Geral') {
           document.getElementById('tabLabelInstalar').textContent = '0. Instalar App & Acesso';
@@ -2842,7 +3127,9 @@
         }
         state.simAdm.created = true;
         saveState();
-        document.getElementById('simAdmCreatedMsg').textContent = `✓ Registrado como Admin Geral: [${targetShift}] ${targetRole} → ${targetVal.toUpperCase()}`;
+        document.getElementById('simAdmCreatedMsg').textContent = targetRole === 'COORDENADOR'
+          ? `✓ Registrado como Admin Geral: [sem turno vinculado] COORDENADOR → ${targetVal.toUpperCase()}`
+          : `✓ Registrado como Admin Geral: [${targetShift}] ${targetRole} → ${targetVal.toUpperCase()}`;
         renderSimAdm();
         refreshUI();
         showToast('✅ Cadastro multi-turno registrado!');
@@ -2876,6 +3163,103 @@
         }
       });
 
+      // =========================================================
+      // PRÁTICA 6: COORDENADOR (SOMENTE LEITURA)
+      // =========================================================
+      const COORD_SHIFT_METRICS = {
+        'Turno A': '🔵 TURNO A: 3 Lotes Ativos | 180 paletes enviados | 12 viagens | 0 divergências',
+        'Turno B': '🟢 TURNO B: 4 Lotes Ativos | 195 paletes enviados | 14 viagens | 1 lote com divergência (Ver lote)',
+        'Turno C': '🟡 TURNO C: 2 Lotes Ativos | 162 paletes enviados | 11 viagens | 0 divergências',
+        'Geral': '🟣 VISÃO GERAL (TODOS OS TURNOS A+B+C): 9 Lotes | 537 paletes | 37 viagens'
+      };
+
+      function renderSimCoord() {
+        const step1Ok = state.simCoord.shiftsVisited.length >= 2;
+        const doneCount = (step1Ok ? 1 : 0) + (state.simCoord.reportGenerated ? 1 : 0) + (state.simCoord.frotasChecked ? 1 : 0);
+        document.getElementById('simCoordStep1Tag').textContent = step1Ok ? '✅ Concluído' : `⬜ ${state.simCoord.shiftsVisited.length}/2 visões`;
+        document.getElementById('simCoordStep2Tag').textContent = state.simCoord.reportGenerated ? '✅ Concluído' : '⬜ Pendente';
+        document.getElementById('simCoordStep3Tag').textContent = state.simCoord.frotasChecked ? '✅ Concluído' : '⬜ Pendente';
+
+        const badge = document.getElementById('simCoordBadge');
+        if (doneCount === 3) {
+          badge.textContent = '✅ Prática Concluída (3/3)';
+          badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300';
+        } else {
+          badge.textContent = `Pendente (${doneCount}/3 etapas)`;
+        }
+      }
+
+      function maybeFinishCoordSim() {
+        if (!isCoordSimDone()) return false;
+        ['coord-1', 'coord-2', 'coord-3', 'coord-4', 'coord-5'].forEach((id) => {
+          state.steps[id] = true;
+        });
+        saveState();
+        renderSimCoord();
+        refreshUI();
+        showToast('🎉 Prática do Coordenador concluída! Gerando seu Certificado...');
+        setTimeout(() => {
+          selectTab('concluir');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 1100);
+        return true;
+      }
+
+      document.querySelectorAll('.coord-shift-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sh = btn.dataset.coordShift;
+          if (!state.simCoord.shiftsVisited.includes(sh)) {
+            state.simCoord.shiftsVisited.push(sh);
+            saveState();
+          }
+          document.querySelectorAll('.coord-shift-btn').forEach((b) => {
+            b.classList.toggle('ring-2', b.dataset.coordShift === sh);
+            b.classList.toggle('ring-sky-400', b.dataset.coordShift === sh);
+          });
+          document.getElementById('simCoordShiftSummary').textContent = COORD_SHIFT_METRICS[sh] || '';
+          renderSimCoord();
+          refreshUI();
+          maybeFinishCoordSim();
+        });
+      });
+
+      document.getElementById('simCoordReportBtn').addEventListener('click', () => {
+        const reportType = document.getElementById('simCoordReportType').value;
+        state.simCoord.reportGenerated = true;
+        saveState();
+        const out = document.getElementById('simCoordReportOut');
+        out.textContent = [
+          `📊 ${reportType.toUpperCase()} (PNG PT/ZH) · GERAL / TODOS OS TURNOS`,
+          'Progresso Geral: 84% | Paletes: 537 | Viagens: 37',
+          'Divergências sinalizadas: 1 lote (selo + barra vermelha)',
+          'Responsáveis: Coordenador · Liderança · quem gerou logado'
+        ].join('\n');
+        out.classList.remove('hidden');
+        renderSimCoord();
+        refreshUI();
+        if (!maybeFinishCoordSim()) {
+          showToast('✅ Relatório PNG gerado! Complete as outras etapas para concluir.');
+        }
+      });
+
+      document.getElementById('simCoordFrotasBtn').addEventListener('click', () => {
+        state.simCoord.frotasChecked = true;
+        saveState();
+        const out = document.getElementById('simCoordFrotasOut');
+        out.textContent = [
+          '🚛 FROTAS DE GESTÃO · RADAR EM TEMPO REAL',
+          'No pátio: FROTA 19 (DISPONÍVEL) | Em trânsito: FROTA 07 (06 min · SLA 50 min)',
+          'Viagens acima de 50 min: contagem em vermelho | Ocorrências: contagem em âmbar',
+          'Desempenho por motorista: recolhido, toque no título para abrir'
+        ].join('\n');
+        out.classList.remove('hidden');
+        renderSimCoord();
+        refreshUI();
+        if (!maybeFinishCoordSim()) {
+          showToast('✅ Frotas conferidas! Complete as outras etapas para concluir.');
+        }
+      });
+
       // Botão rápido na Aba Final para confirmar entendimento
       document.getElementById('quickCompleteAllBtn').addEventListener('click', () => {
         if (!state.role) return;
@@ -2891,6 +3275,9 @@
         if (state.role === 'Liderança do Turno') {
           state.simLid = { empAdded: true, fleetAdded: true, reportChecked: true };
         }
+        if (state.role === 'Coordenador') {
+          state.simCoord = { shiftsVisited: ['Turno B', 'Geral'], reportGenerated: true, frotasChecked: true };
+        }
         if (state.role === 'Admin Geral') {
           state.simAdm = { shiftsVisited: ['Turno A', 'Geral'], created: true, reportValidated: true };
         }
@@ -2899,6 +3286,7 @@
         renderSimEstoque();
         renderSimLid();
         renderSimAdm();
+        renderSimCoord();
         refreshUI();
         showToast('✅ Treinamento confirmado e Certificado liberado!');
       });
@@ -3083,6 +3471,7 @@
       renderSimEstoque();
       renderSimLid();
       renderSimAdm();
+      renderSimCoord();
       refreshUI();
     })();
   </script>
