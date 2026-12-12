@@ -149,10 +149,6 @@
                 class="tab-btn whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition">
           <span>🧭</span><span id="tabLabelLider">1. Liderança do Turno</span>
         </button>
-        <button type="button" data-tab="admin"
-                class="tab-btn whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition">
-          <span>👑</span><span id="tabLabelAdmin">1. Admin Geral</span>
-        </button>
         <button type="button" data-tab="coordenador"
                 class="tab-btn whitespace-nowrap shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition">
           <span>📊</span><span id="tabLabelCoordenador">1. Coordenador</span>
@@ -204,7 +200,7 @@
           </div>
         </div>
 
-        <!-- Seleção de Função (5 Perfis) -->
+        <!-- Seleção de Função -->
         <div>
           <span class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
             3. Selecione sua Função *
@@ -249,20 +245,10 @@
                 Instalar App → Coordenador (Cockpit + Frotas) → Certificado
               </p>
             </button>
-
-            <button type="button" data-role="Admin Geral"
-                    class="role-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-left transition active:scale-98">
-              <div class="flex items-center gap-2 font-extrabold text-xs sm:text-sm">
-                <span class="text-lg">👑</span><span>Admin Geral</span>
-              </div>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
-                Instalar App → Admin Geral → Certificado
-              </p>
-            </button>
           </div>
         </div>
 
-        <!-- Seleção de Turno A, B, C (Geral para Admin Geral; só Geral para Coordenador, sem turno vinculado) -->
+        <!-- Seleção de Turno A, B, C (só Geral para Coordenador, sem turno vinculado) -->
         <div>
           <span id="shiftSelectorLabel" class="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
             4. Selecione o Turno *
@@ -406,7 +392,7 @@
           <span class="step-badge flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 select-none">Toque no card para concluir</span>
         </div>
         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-          <strong>Operador, Estoquista, Liderança, Coordenador e Admin Geral</strong> digitam <strong>Matrícula + PIN de 4 dígitos</strong> (o Coordenador não tem turno vinculado e entra direto no Cockpit).<br />
+          <strong>Operador, Estoquista, Liderança e Coordenador</strong> digitam <strong>Matrícula + PIN de 4 dígitos</strong> (o Coordenador não tem turno vinculado e entra direto no Cockpit).<br />
           <strong>Motorista</strong> digita <strong>APENAS o PIN de 4 dígitos</strong> (campo Matrícula fica vazio).
         </p>
         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
@@ -414,7 +400,7 @@
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-white">
           <div class="rounded-2xl bg-[#0B0F19] border border-cyan-500/40 p-3 text-xs space-y-2">
-            <div class="text-[11px] font-bold text-cyan-400 uppercase">📦 Operação / Estoque / Líder / Coordenador / Admin</div>
+            <div class="text-[11px] font-bold text-cyan-400 uppercase">📦 Operação / Estoque / Líder / Coordenador</div>
             <div class="px-2.5 py-2 rounded-lg bg-[#131A2A] border border-slate-700 font-mono">Matrícula: <span class="text-cyan-300 font-bold">104582</span></div>
             <div class="px-2.5 py-2 rounded-lg bg-[#131A2A] border border-cyan-500 font-mono">PIN (4 dígitos): <span class="text-cyan-300 font-bold">••••</span></div>
           </div>
@@ -1327,224 +1313,6 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- ABA: TREINAMENTO ADMIN GERAL (EXCLUSIVO ADMIN GERAL)      -->
-    <!-- ========================================================= -->
-    <div id="tab-admin" class="tab-panel hidden space-y-4">
-      <div class="bg-gradient-to-br from-purple-700 via-indigo-800 to-slate-900 text-white rounded-2xl p-5 shadow-md">
-        <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-extrabold mb-2">ACESSO TOTAL: 👑 ADMIN GERAL (ADMIN_GERAL)</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold">Passo a Passo do Admin Geral — Gestão de Todos os Turnos</h2>
-        <p class="text-sm text-purple-100 mt-1.5">
-          Como Admin Geral, você possui visão irrestrita para alternar e auditar os <strong>Turnos A, B, C e Geral</strong>, gerenciar lideranças, equipes, frotas e metas globais.
-        </p>
-      </div>
-
-      <!-- Passo Admin 1 -->
-      <article class="step-card cursor-pointer bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="adm-1">
-        <div class="flex items-start justify-between gap-3 mb-2">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-extrabold flex items-center justify-center shrink-0">1</span>
-            <h3 class="text-base sm:text-lg font-extrabold">Alternar e Verificar Todos os Turnos (A, B, C e Geral)</h3>
-          </div>
-          <span class="step-badge flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 select-none">Toque no card para concluir</span>
-        </div>
-        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-          No cabeçalho superior do app, use o <strong>Seletor Global de Turno</strong> para alternar livremente entre <strong>Turno A</strong>, <strong>Turno B</strong>, <strong>Turno C</strong> e <strong>Geral (Visão Consolidada)</strong>, auditando lotes, estoques, frotas e relatórios de todos os turnos em tempo real.
-        </p>
-        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
-          <div class="text-[11px] font-bold text-purple-400 uppercase mb-2">🖼️ Gravura da Tela — Seletor Global de Todos os Turnos</div>
-          <div class="grid grid-cols-4 gap-1.5 text-center text-xs font-extrabold">
-            <div class="py-2 rounded-lg bg-[#131A2A] border border-sky-500/60 text-sky-300">Turno A</div>
-            <div class="py-2 rounded-lg bg-[#131A2A] border border-emerald-500/60 text-emerald-300">Turno B</div>
-            <div class="py-2 rounded-lg bg-[#131A2A] border border-amber-500/60 text-amber-300">Turno C</div>
-            <div class="py-2 rounded-lg bg-purple-950/80 border-2 border-purple-400 text-purple-200">🌐 Geral 👈</div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Passo Admin 2 -->
-      <article class="step-card cursor-pointer bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="adm-2">
-        <div class="flex items-start justify-between gap-3 mb-2">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-extrabold flex items-center justify-center shrink-0">2</span>
-            <h3 class="text-base sm:text-lg font-extrabold">Cadastrar Equipe e Lideranças em Qualquer Turno</h3>
-          </div>
-          <span class="step-badge flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 select-none">Toque no card para concluir</span>
-        </div>
-        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-          Em <strong>"Cadastros"</strong> → <strong>"Equipe e Acessos do Turno"</strong>, você pode cadastrar operadores, motoristas, líderes (<code>LIDER_TURNO</code>) e suportes (<code>SUPORTE_TURNO</code>) selecionando livremente <strong>Turno A</strong>, <strong>Turno B</strong> ou <strong>Turno C</strong> e filtrando a listagem por turno. É também <strong>só você, Admin Geral, quem cadastra o Coordenador</strong> (matrícula + PIN, <strong>sem turno vinculado</strong>): ele enxerga Cockpit e Frotas dos três turnos e da visão Geral, somente para leitura — a liderança não vê essa opção nem mexe num Coordenador existente.
-        </p>
-        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
-          <div class="text-[11px] font-bold text-purple-400 uppercase mb-2">🖼️ Gravura da Tela — Cadastro Multi-Turno de Lideranças &amp; Equipe</div>
-          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 space-y-2 text-xs">
-            <div class="grid grid-cols-3 gap-2">
-              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-purple-500 text-purple-300 font-bold">LIDER_TURNO ▾</div>
-              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-sky-500 text-sky-300 font-bold">Turno A ▾ 👈</div>
-              <div class="px-2.5 py-2 rounded-lg bg-[#0B0F19] border border-slate-700 font-mono">PIN: 9012</div>
-            </div>
-            <div class="py-2 rounded-xl bg-purple-600 text-center font-extrabold">＋ Cadastrar no Turno Selecionado</div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Passo Admin 3 -->
-      <article class="step-card cursor-pointer bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="adm-3">
-        <div class="flex items-start justify-between gap-3 mb-2">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-extrabold flex items-center justify-center shrink-0">3</span>
-            <h3 class="text-base sm:text-lg font-extrabold">Inserir Motoristas e Frotas em Qualquer Turno</h3>
-          </div>
-          <span class="step-badge flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 select-none">Toque no card para concluir</span>
-        </div>
-        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-          Em <strong>"Cadastros"</strong> → <strong>"Motoristas e Frotas do Turno"</strong>, vincule motoristas e números de frotas especificamente ao <strong>Turno A</strong>, <strong>Turno B</strong> ou <strong>Turno C</strong>.
-        </p>
-        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
-          <div class="text-[11px] font-bold text-purple-400 uppercase mb-2">🖼️ Gravura da Tela — Vínculo de Frotas por Turno</div>
-          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 text-xs flex flex-wrap items-center justify-between gap-2">
-            <span>🚛 FROTA 19 → <strong>Turno A</strong></span>
-            <span>🚛 FROTA 22 → <strong>Turno B</strong></span>
-            <span>🚛 FROTA 07 → <strong>Turno C</strong></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Passo Admin 4 -->
-      <article class="step-card cursor-pointer bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="adm-4">
-        <div class="flex items-start justify-between gap-3 mb-2">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-extrabold flex items-center justify-center shrink-0">4</span>
-            <h3 class="text-base sm:text-lg font-extrabold">Verificar Relatórios Consolidados e Auditoria Global</h3>
-          </div>
-          <span class="step-badge flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 select-none">Toque no card para concluir</span>
-        </div>
-        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-          Em <strong>"Cockpit"</strong> e <strong>"Frotas"</strong>, filtre por <strong>"Todos os Turnos"</strong> ou compare individualmente A, B e C, auditando todos os lançamentos e exportando os <strong>três relatórios PNG bilíngues (PT/ZH)</strong> — Relatório do Turno, Pendências do Piso e Cobrança de Estoque — com a faixa de responsáveis (Coordenador, Liderança e quem gerou) e o carimbo FECHADO/EM ANDAMENTO. Como admin geral, você também pode fechar e passar qualquer turno pelo botão único "Encerrar e passar o turno" no Cockpit. Cockpit e Frotas estão enxutos: o principal fica visível e os detalhes (Progresso dos Lotes, Volume por Modelo, Produtividade, Resumo Bilíngue, Auditoria; metas, viagens acima de 50 min, desempenho e ocorrências) ficam recolhidos com resumo/contagem no título — toque para abrir. O complemento das observações usa as 69 frases prontas em lista suspensa por tema + botão "Inserir frase", com prévia em chinês do dicionário PT→ZH offline (1.293 termos operacionais e 7.371 palavras). Lote com divergência ganha selo + barra vermelha, resumo do bloco em vermelho e faixa "Atenção agora" que pulsa uma vez na divergência nova — "Ver lote" abre o bloco, desce até o cartão e pisca. No Estoque, entrada/estorno refletem na hora (outros aparelhos em segundos); offline fica "PENDENTE (OFFLINE)" e sincroniza ao reconectar; se um lançamento não subir, o app avisa "lançamento não enviado" — verifique antes de fechar o turno. Login sem internet só funciona em aparelho que já entrou online antes. No Cockpit, a linha "viagens lançadas × ciclos concluídos × diferença" mostra os dois números sem misturar.
-        </p>
-        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
-          <div class="text-[11px] font-bold text-purple-400 uppercase mb-2">🖼️ Gravura da Tela — Visão Consolidada Todos os Turnos</div>
-          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 grid grid-cols-3 gap-2 text-center text-xs">
-            <div class="p-2 rounded bg-[#0B0F19] border border-sky-500/40"><div class="font-bold text-sky-300">Turno A</div><div class="font-black text-white">180 plt</div></div>
-            <div class="p-2 rounded bg-[#0B0F19] border border-emerald-500/40"><div class="font-bold text-emerald-300">Turno B</div><div class="font-black text-white">195 plt</div></div>
-            <div class="p-2 rounded bg-[#0B0F19] border border-amber-500/40"><div class="font-bold text-amber-300">Turno C</div><div class="font-black text-white">162 plt</div></div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Passo Admin 5 -->
-      <article class="step-card cursor-pointer bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="adm-5">
-        <div class="flex items-start justify-between gap-3 mb-2">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-extrabold flex items-center justify-center shrink-0">5</span>
-            <h3 class="text-base sm:text-lg font-extrabold">Governança e Metas de Modelos</h3>
-          </div>
-          <span class="step-badge flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 select-none">Toque no card para concluir</span>
-        </div>
-        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-          Na aba <strong>"Cadastros"</strong>, defina os Coordenadores/Lideranças responsáveis por cada turno — são esses nomes que saem na faixa de responsáveis dos relatórios (sem cadastro, aparece traço; nunca sai nome de outro turno) — e edite as metas de paletes por modelo (EQE, HA2, SA2/SA6, SC3, PBP). A <strong>meta de viagens do dia</strong> (padrão 56 por turno) fica na aba <strong>Frotas</strong>, na seção recolhida de metas, ao lado da meta individual do motorista.
-        </p>
-        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
-          <div class="text-[11px] font-bold text-purple-400 uppercase mb-2">🖼️ Gravura da Tela — Governança &amp; Metas</div>
-          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3 text-xs flex items-center justify-between">
-            <span>Modelo <strong>EQE</strong> · Meta Total: <strong>233 paletes</strong></span>
-            <span class="px-2.5 py-1 rounded bg-purple-600 font-bold">Editar Meta</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="step-card cursor-pointer bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" data-step-id="adm-6">
-        <div class="flex items-start justify-between gap-3 mb-2">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-extrabold flex items-center justify-center shrink-0">6</span>
-            <h3 class="text-base sm:text-lg font-extrabold">Avarias: Visão Geral e Relatório</h3>
-          </div>
-          <span class="step-badge flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 select-none">Toque no card para concluir</span>
-        </div>
-        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">Como Admin Geral, você acompanha as avarias de qualquer turno pelo <strong>contador na faixa "Atenção agora"</strong> do Cockpit e pela <strong>seção "Avarias do turno"</strong> do Relatório do Turno, bilíngue, com descrição e responsável pelo registro. A <strong>foto não é armazenada</strong> — ela só circula no cartão compartilhado no WhatsApp; no sistema fica apenas a descrição.</p>
-        <div class="rounded-2xl bg-[#0B0F19] border border-[#243049] p-3.5 text-white">
-          <div class="text-[11px] font-bold text-rose-400 uppercase mb-2">🖼️ Gravura da Tela — Relatório · Avarias do turno</div>
-          <div class="rounded-xl bg-[#131A2A] border border-slate-700 p-3 space-y-2 text-xs"><div class="p-2 rounded-lg bg-rose-950/60 border border-rose-500/60">04 · Avarias do turno / 本班次损坏</div><div class="text-[11px] text-slate-400">Hora · lote · componente · quantidade · descrição PT/ZH · operador</div></div>
-        </div>
-      </article>
-
-      <!-- PRÁTICA INTERATIVA: ADMIN GERAL -->
-      <section class="rounded-2xl bg-[#0B0F19] text-slate-100 border-2 border-purple-500 shadow-xl overflow-hidden">
-        <div class="bg-[#131A2A] border-b border-[#243049] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="text-[10px] font-black tracking-widest text-purple-400 uppercase">PRÁTICA INTERATIVA DO ADMIN GERAL</div>
-            <div class="text-xs sm:text-sm font-extrabold text-white">👑 PAINEL EXECUTIVO MULTI-TURNO (A · B · C · GERAL)</div>
-          </div>
-          <span id="simAdmBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300">Pendente (0/3 etapas)</span>
-        </div>
-
-        <div class="p-4 space-y-3.5">
-          <!-- Etapa 1: Alternar entre Turno A, B, C e Geral -->
-          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h4 class="text-xs sm:text-sm font-extrabold text-white">1. Inspecionar Turnos A, B, C e Visão Geral</h4>
-              <span id="simAdmStep1Tag" class="text-[11px] font-extrabold text-amber-300">⬜ Pendente</span>
-            </div>
-            <div class="grid grid-cols-4 gap-1.5" id="simAdmShiftBtns">
-              <button type="button" data-adm-shift="Turno A" class="adm-shift-btn py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-xs font-extrabold text-sky-300">Turno A</button>
-              <button type="button" data-adm-shift="Turno B" class="adm-shift-btn py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-xs font-extrabold text-emerald-300">Turno B</button>
-              <button type="button" data-adm-shift="Turno C" class="adm-shift-btn py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-xs font-extrabold text-amber-300">Turno C</button>
-              <button type="button" data-adm-shift="Geral" class="adm-shift-btn py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-xs font-extrabold text-purple-300">🌐 Geral</button>
-            </div>
-            <div id="simAdmShiftSummary" class="p-2.5 rounded-lg bg-[#0B0F19] border border-slate-800 text-xs text-slate-300">
-              Toque nos botões acima para auditar os indicadores de cada turno e a visão consolidada Geral.
-            </div>
-          </div>
-
-          <!-- Etapa 2: Cadastrar Líder/Membro ou Frota em qualquer turno -->
-          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h4 class="text-xs sm:text-sm font-extrabold text-white">2. Cadastrar Liderança / Frota Escolhendo o Turno</h4>
-              <span id="simAdmStep2Tag" class="text-[11px] font-extrabold text-amber-300">⬜ Pendente</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <select id="simAdmTargetShift" class="px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white">
-                <option value="Turno A">Turno A</option>
-                <option value="Turno B">Turno B</option>
-                <option value="Turno C">Turno C</option>
-              </select>
-              <select id="simAdmTargetRole" class="px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white">
-                <option value="LIDER_TURNO">LIDER_TURNO</option>
-                <option value="COORDENADOR">COORDENADOR (sem turno)</option>
-                <option value="OPERADOR">OPERADOR</option>
-                <option value="FROTA">FROTA / REBOCADOR</option>
-              </select>
-              <input id="simAdmTargetVal" type="text" value="RICARDO SOUZA (PIN 7788)"
-                     class="px-3 py-2 rounded-xl bg-[#0B0F19] border border-[#243049] text-xs font-bold text-white" />
-            </div>
-            <button id="simAdmAddBtn" type="button"
-                    class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs transition">
-              ＋ Registrar Cadastro no Turno Escolhido
-            </button>
-            <div id="simAdmCreatedMsg" class="text-[11px] text-purple-300 font-semibold"></div>
-          </div>
-
-          <!-- Etapa 3: Validar Relatório Consolidado Global -->
-          <div class="rounded-xl bg-[#131A2A] border border-[#243049] p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h4 class="text-xs sm:text-sm font-extrabold text-white">3. Validar Relatório Consolidado de Todos os Turnos</h4>
-              <span id="simAdmStep3Tag" class="text-[11px] font-extrabold text-amber-300">⬜ Pendente</span>
-            </div>
-            <button id="simAdmValidateBtn" type="button"
-                    class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow transition">
-              📊 Gerar Relatório Consolidado Global (Turnos A + B + C)
-            </button>
-            <pre id="simAdmReportOut" class="hidden whitespace-pre-wrap font-mono text-[11px] bg-[#0B0F19] text-emerald-300 p-3 rounded-xl border border-emerald-700/60"></pre>
-          </div>
-        </div>
-      </section>
-
-      <div class="flex justify-end">
-        <button type="button" data-go-tab="concluir" class="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow">
-          Avançar para Certificado →
-        </button>
-      </div>
-    </div>
-
-    <!-- ========================================================= -->
     <!-- ABA: TREINAMENTO COORDENADOR (EXCLUSIVO COORDENADOR)      -->
     <!-- ========================================================= -->
     <div id="tab-coordenador" class="tab-panel hidden space-y-4">
@@ -1905,7 +1673,6 @@
         simEstDone: false,
         simMotDone: false,
         simLid: { empAdded: false, fleetAdded: false, reportChecked: false },
-        simAdm: { shiftsVisited: [], created: false, reportValidated: false },
         simCoord: { shiftsVisited: [], reportGenerated: false, frotasChecked: false }
       };
 
@@ -1918,11 +1685,6 @@
             ...saved,
             steps: saved.steps || {},
             simLid: { ...defaultState.simLid, ...(saved.simLid || {}) },
-            simAdm: {
-              ...defaultState.simAdm,
-              ...(saved.simAdm || {}),
-              shiftsVisited: Array.isArray(saved.simAdm?.shiftsVisited) ? saved.simAdm.shiftsVisited : []
-            },
             simCoord: {
               ...defaultState.simCoord,
               ...(saved.simCoord || {}),
@@ -1931,6 +1693,16 @@
           };
         }
       } catch (_) {}
+
+      // Trilha de Admin Geral removida: progresso salvo antigo volta
+      // para a seleção de função sem travar a página.
+      if (state.role === 'Admin Geral') {
+        state.role = '';
+        state.started = false;
+        if (state.shift === 'Geral / Todos os Turnos') state.shift = '';
+        delete state.simAdm;
+        ['adm-1','adm-2','adm-3','adm-4','adm-5','adm-6'].forEach((id) => delete state.steps[id]);
+      }
 
       let activeTab = '';
       let toastTimer = null;
@@ -2001,7 +1773,6 @@
         if (role === 'Motorista') return ['instalar', 'motorista', 'concluir'];
         if (role === 'Liderança do Turno') return ['instalar', 'lider', 'concluir'];
         if (role === 'Coordenador') return ['instalar', 'coordenador', 'concluir'];
-        if (role === 'Admin Geral') return ['instalar', 'admin', 'concluir'];
         return [];
       }
 
@@ -2022,9 +1793,6 @@
         if (role === 'Coordenador') {
           return [...base, 'coord-1', 'coord-2', 'coord-3', 'coord-4', 'coord-5', 'coord-6'];
         }
-        if (role === 'Admin Geral') {
-          return [...base, 'adm-1', 'adm-2', 'adm-3', 'adm-4', 'adm-5', 'adm-6'];
-        }
         return [];
       }
 
@@ -2034,10 +1802,6 @@
 
       function isCoordSimDone() {
         return state.simCoord.shiftsVisited.length >= 2 && state.simCoord.reportGenerated && state.simCoord.frotasChecked;
-      }
-
-      function isAdmSimDone() {
-        return state.simAdm.shiftsVisited.length >= 2 && state.simAdm.created && state.simAdm.reportValidated;
       }
 
       function computeProgress() {
@@ -2057,8 +1821,6 @@
           simUnitsDone = isLidSimDone() ? 1 : 0;
         } else if (state.role === 'Coordenador') {
           simUnitsDone = isCoordSimDone() ? 1 : 0;
-        } else if (state.role === 'Admin Geral') {
-          simUnitsDone = isAdmSimDone() ? 1 : 0;
         }
 
         const totalUnits = requiredSteps.length + simUnitsTotal;
@@ -2264,20 +2026,17 @@
         const matInput = document.getElementById('collabMatricula');
         if (matInput.value !== state.matricula) matInput.value = state.matricula;
 
-        // "Geral / Todos os Turnos": Admin Geral escolhe entre A/B/C/Geral;
-        // Coordenador não tem turno vinculado, então fica só no Geral
+        // "Geral / Todos os Turnos": Coordenador não tem turno
+        // vinculado, então fica só no Geral
         // (automático, sem A/B/C) — é assim que ele sai no certificado.
         const shiftBtnGeral = document.getElementById('shiftBtnGeral');
         const shiftGrid = document.getElementById('shiftSelector');
         const isCoordenador = state.role === 'Coordenador';
-        const canGeral = state.role === 'Admin Geral' || isCoordenador;
+        const canGeral = isCoordenador;
         if (isCoordenador) {
           state.shift = 'Geral / Todos os Turnos';
           shiftBtnGeral.classList.remove('hidden');
           shiftGrid.className = 'grid grid-cols-1 gap-2';
-        } else if (state.role === 'Admin Geral') {
-          shiftBtnGeral.classList.remove('hidden');
-          shiftGrid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2';
         } else {
           shiftBtnGeral.classList.add('hidden');
           shiftGrid.className = 'grid grid-cols-3 gap-2';
@@ -2315,7 +2074,7 @@
           headerBadge.classList.add('hidden');
         }
 
-        // Botões de Função (5 perfis)
+        // Botões de Função
         document.querySelectorAll('.role-btn').forEach((btn) => {
           const selected = state.role === btn.dataset.role;
           btn.classList.toggle('border-cyan-500', selected);
@@ -2400,10 +2159,6 @@
         } else if (state.role === 'Coordenador') {
           document.getElementById('tabLabelInstalar').textContent = '0. Instalar App & Acesso';
           document.getElementById('tabLabelCoordenador').textContent = '1. Coordenador';
-          document.getElementById('tabLabelConcluir').textContent = '2. Certificado';
-        } else if (state.role === 'Admin Geral') {
-          document.getElementById('tabLabelInstalar').textContent = '0. Instalar App & Acesso';
-          document.getElementById('tabLabelAdmin').textContent = '1. Admin Geral';
           document.getElementById('tabLabelConcluir').textContent = '2. Certificado';
         }
 
@@ -3042,96 +2797,7 @@
       });
 
       // =========================================================
-      // PRÁTICA 5: ADMIN GERAL
-      // =========================================================
-      const SHIFT_METRICS = {
-        'Turno A': '🔵 TURNO A: 3 Lotes Ativos | 180 paletes enviados | 4 Frotas ativas | 0 divergências',
-        'Turno B': '🟢 TURNO B: 4 Lotes Ativos | 195 paletes enviados | 5 Frotas ativas | 100% em dia',
-        'Turno C': '🟡 TURNO C: 2 Lotes Ativos | 162 paletes enviados | 3 Frotas ativas | 100% em dia',
-        'Geral': '🟣 VISÃO GERAL (TODOS OS TURNOS A+B+C): 9 Lotes | 537 paletes | 12 Frotas operando'
-      };
-
-      function renderSimAdm() {
-        const step1Ok = state.simAdm.shiftsVisited.length >= 2;
-        const doneCount = (step1Ok ? 1 : 0) + (state.simAdm.created ? 1 : 0) + (state.simAdm.reportValidated ? 1 : 0);
-        document.getElementById('simAdmStep1Tag').textContent = step1Ok ? '✅ Concluído' : `⬜ ${state.simAdm.shiftsVisited.length}/2 turnos`;
-        document.getElementById('simAdmStep2Tag').textContent = state.simAdm.created ? '✅ Concluído' : '⬜ Pendente';
-        document.getElementById('simAdmStep3Tag').textContent = state.simAdm.reportValidated ? '✅ Concluído' : '⬜ Pendente';
-
-        const badge = document.getElementById('simAdmBadge');
-        if (doneCount === 3) {
-          badge.textContent = '✅ Prática Concluída (3/3)';
-          badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300';
-        } else {
-          badge.textContent = `Pendente (${doneCount}/3 etapas)`;
-        }
-      }
-
-      document.querySelectorAll('.adm-shift-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const sh = btn.dataset.admShift;
-          if (!state.simAdm.shiftsVisited.includes(sh)) {
-            state.simAdm.shiftsVisited.push(sh);
-            saveState();
-          }
-          document.querySelectorAll('.adm-shift-btn').forEach((b) => {
-            b.classList.toggle('ring-2', b.dataset.admShift === sh);
-            b.classList.toggle('ring-purple-400', b.dataset.admShift === sh);
-          });
-          document.getElementById('simAdmShiftSummary').textContent = SHIFT_METRICS[sh] || '';
-          renderSimAdm();
-          refreshUI();
-        });
-      });
-
-      document.getElementById('simAdmAddBtn').addEventListener('click', () => {
-        const targetShift = document.getElementById('simAdmTargetShift').value;
-        const targetRole = document.getElementById('simAdmTargetRole').value;
-        const targetVal = document.getElementById('simAdmTargetVal').value.trim();
-        if (!targetVal) {
-          showToast('Preencha o nome/identificação para cadastrar.');
-          return;
-        }
-        state.simAdm.created = true;
-        saveState();
-        document.getElementById('simAdmCreatedMsg').textContent = targetRole === 'COORDENADOR'
-          ? `✓ Registrado como Admin Geral: [sem turno vinculado] COORDENADOR → ${targetVal.toUpperCase()}`
-          : `✓ Registrado como Admin Geral: [${targetShift}] ${targetRole} → ${targetVal.toUpperCase()}`;
-        renderSimAdm();
-        refreshUI();
-        showToast('✅ Cadastro multi-turno registrado!');
-      });
-
-      document.getElementById('simAdmValidateBtn').addEventListener('click', () => {
-        state.simAdm.reportValidated = true;
-        ['adm-1', 'adm-2', 'adm-3', 'adm-4', 'adm-5', 'adm-6'].forEach((id) => {
-          state.steps[id] = true;
-        });
-        saveState();
-        const out = document.getElementById('simAdmReportOut');
-        out.textContent = [
-          '👑 RELATÓRIO CONSOLIDADO GLOBAL · TODOS OS TURNOS (PT/ZH)',
-          '• Turno A: 180 paletes | 12 viagens | Líder OK',
-          '• Turno B: 195 paletes | 14 viagens | Líder OK',
-          '• Turno C: 162 paletes | 11 viagens | Líder OK',
-          '• Total Consolidado Planta: 537 paletes · Auditoria 100% Aprovada'
-        ].join('\n');
-        out.classList.remove('hidden');
-        renderSimAdm();
-        refreshUI();
-        if (isAdmSimDone()) {
-          showToast('🎉 Prática de Admin Geral concluída! Gerando seu Certificado...');
-          setTimeout(() => {
-            selectTab('concluir');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }, 1100);
-        } else {
-          showToast('Relatório validado! Complete as etapas 1 e 2 acima para concluir.');
-        }
-      });
-
-      // =========================================================
-      // PRÁTICA 6: COORDENADOR (SOMENTE LEITURA)
+      // PRÁTICA 5: COORDENADOR (SOMENTE LEITURA)
       // =========================================================
       const COORD_SHIFT_METRICS = {
         'Turno A': '🔵 TURNO A: 3 Lotes Ativos | 180 paletes enviados | 12 viagens | 0 divergências',
@@ -3245,14 +2911,10 @@
         if (state.role === 'Coordenador') {
           state.simCoord = { shiftsVisited: ['Turno B', 'Geral'], reportGenerated: true, frotasChecked: true };
         }
-        if (state.role === 'Admin Geral') {
-          state.simAdm = { shiftsVisited: ['Turno A', 'Geral'], created: true, reportValidated: true };
-        }
         saveState();
         renderSimOp();
         renderSimEstoque();
         renderSimLid();
-        renderSimAdm();
         renderSimCoord();
         refreshUI();
         showToast('✅ Treinamento confirmado e Certificado liberado!');
