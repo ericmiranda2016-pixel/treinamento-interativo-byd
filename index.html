@@ -1734,6 +1734,24 @@
       let activeTab = '';
       let toastTimer = null;
 
+      // Link separado dos motoristas (?motorista=1): tratar logo
+      // após carregar o state salvo e antes de qualquer render,
+      // para o refreshUI já refletir a função Motorista. Quem já
+      // preencheu os dados cai na aba do motorista; quem abre
+      // pela primeira vez só preenche nome, matrícula e turno.
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('motorista') === '1') {
+          state.role = 'Motorista';
+          if (state.shift === 'Geral / Todos os Turnos') state.shift = '';
+          if (isFormComplete()) {
+            state.started = true;
+            activeTab = 'motorista';
+          }
+          saveState();
+        }
+      } catch (_) {}
+
       function showToast(msg) {
         const toast = document.getElementById('toast');
         toast.textContent = msg;
@@ -3119,23 +3137,6 @@
         }
       });
 
-      // Link separado dos motoristas (?motorista=1): abre direto na
-      // trilha do Motorista. Quem já preencheu os dados cai na aba
-      // do motorista; quem abre pela primeira vez só preenche nome,
-      // matrícula e turno, com a função Motorista já selecionada.
-      try {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('motorista') === '1') {
-          state.role = 'Motorista';
-          if (state.shift === 'Geral / Todos os Turnos') state.shift = '';
-          if (isFormComplete()) {
-            state.started = true;
-            activeTab = 'motorista';
-          }
-          saveState();
-        }
-      } catch (_) {}
-
       // Inicialização
       if (isTrainingUnlocked() && !activeTab) {
         activeTab = allowedTabsForRole(state.role)[0];
@@ -3143,7 +3144,6 @@
       renderSimOp();
       renderSimEstoque();
       renderSimLid();
-      renderSimAdm();
       renderSimCoord();
       refreshUI();
     })();
